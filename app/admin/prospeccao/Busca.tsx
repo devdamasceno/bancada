@@ -8,7 +8,7 @@ import { buscarLeads, type EstadoBusca } from "./acoes";
 export function FormBusca({ segmento, local, tipo = "cliente" }: { segmento?: string; local?: string; tipo?: "cliente" | "agencia" }) {
   const [estado, acao, pendente] = useActionState<EstadoBusca, FormData>(buscarLeads, { segmento, local, tipo });
   const agencia = tipo === "agencia";
-  const extra = agencia ? { tipo: "agencia" } : {};
+  const extra: Record<string, string> = agencia ? { tipo: "agencia" } : {};
   const router = useRouter();
   // depois da busca, a lista abaixo passa a mostrar só esse segmento e local
   useEffect(() => {
