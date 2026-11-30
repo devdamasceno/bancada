@@ -279,9 +279,9 @@ export function mensagemAbordagem(
   const m = modeloDoSegmento(p.segmento);
   const modelo = m.tipo ? `Olha o modelo que a gente fez pra ${m.tipo}: ${m.link}` : `Olha alguns modelos que a gente já fez: ${m.link}`;
   if (etapa === "acompanhamento") {
-    return `Oi, pessoal da ${p.nome}! Conseguiram ver o modelo? ${m.link} O de vocês fica assim, com o nome, as fotos e os serviços de vocês, por R$ 297. Se fizer sentido, é só me chamar. Se não for o momento, sem problema!`;
+    return `Oi, pessoal da ${p.nome}! Conseguiram ver o modelo? ${m.link} O de vocês fica assim, com o nome, as fotos e os serviços de vocês, por R$ 397. Se fizer sentido, é só me chamar. Se não for o momento, sem problema!`;
   }
-  const oferta = `${modelo}\n\nO de vocês fica assim, com o nome, as fotos, os serviços e o botão do WhatsApp, por R$ 297 e no ar no mesmo dia. Quer que eu monte o de vocês?`;
+  const oferta = `${modelo}\n\nO de vocês fica assim, com o nome, as fotos, os serviços e o botão do WhatsApp, por R$ 397 e no ar no mesmo dia. Quer que eu monte o de vocês?`;
   if (p.instagram) {
     return `Oi! Vi a ${p.nome} no Google e no Instagram e notei que não tem um site onde o cliente veja serviços, horários e fotos antes de chamar.\n\n${oferta}`;
   }

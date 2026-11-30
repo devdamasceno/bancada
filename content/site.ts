@@ -40,7 +40,7 @@ export const servicos: Servico[] = [
   {
     id: "site",
     nome: "Site",
-    aPartirDe: 297,
+    aPartirDe: 397,
     unidade: "",
     inclui: "Site de 1 página (landing page) com botão de WhatsApp, formulário, versão para celular e 1 rodada de ajustes.",
     foraDoPrecoDeEntrada: "Mais páginas, agendamento online, loja virtual, blog, domínio e hospedagem.",
