@@ -361,10 +361,11 @@ export function mensagemAbordagem(
 
 /** Parceria white label: a agência vende, a Kriai desenvolve por trás com a marca da agência. */
 export function mensagemAgencia(nome: string, etapa: "primeira" | "acompanhamento") {
+  const portfolio = "https://www.kriai.online/portfolio";
   if (etapa === "acompanhamento") {
-    return `Oi, pessoal da ${nome}! Passando pra deixar alguns trabalhos nossos: https://www.kriai.online/portfolio\n\nSe aparecer um projeto de site, landing page ou sistema que vocês não queiram fazer aí dentro, a gente desenvolve com a marca de vocês e no valor combinado. Sem compromisso!`;
+    return `Oi, pessoal da ${nome}! Conseguiram dar uma olhada no nosso portfólio? ${portfolio}\n\nSe aparecer um projeto de site, landing page ou sistema que vocês não queiram fazer aí dentro, a gente desenvolve com a marca de vocês e no valor combinado. Sem compromisso!`;
   }
-  return `Oi, pessoal da ${nome}! Tudo bem? Sou o Sérgio, da Kriai (kriai.online). A gente desenvolve landing pages, sites e sistemas sob medida.\n\nEstou buscando parceria com agências: vocês vendem para os clientes de vocês e a gente desenvolve por trás, com a marca de vocês (white label), prazo combinado e um valor fechado entre a gente.\n\nFaz sentido conversar? Posso te mandar alguns trabalhos.`;
+  return `Oi, pessoal da ${nome}! Tudo bem? Sou o Sérgio, da Kriai. A gente desenvolve landing pages, sites e sistemas sob medida.\n\nDá uma olhada em alguns trabalhos nossos: ${portfolio}\n\nEstou buscando parceria com agências: vocês vendem para os clientes de vocês e a gente desenvolve por trás, com a marca de vocês (white label), prazo combinado e um valor fechado entre a gente.\n\nFaz sentido conversar?`;
 }
 
 export async function registrarEnvio(placeId: string) {
