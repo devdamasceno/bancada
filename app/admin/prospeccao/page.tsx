@@ -3,13 +3,13 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { exigirAdmin } from "@/lib/admin";
 import { usandoArquivoLocal } from "@/lib/db";
-import { listarProspects, mensagemAbordagem, type Prospect } from "@/lib/prospeccao";
+import { listarProspects, mensagemAbordagem, tipoValido, type Prospect } from "@/lib/prospeccao";
 import { FormBusca } from "./Busca";
 import { ListaLeads, type LeadTela } from "./Lista";
 
 export const metadata: Metadata = { title: "Prospecção" };
 
-type Busca = Promise<{ segmento?: string; local?: string; status?: string }>;
+type Busca = Promise<{ segmento?: string; local?: string; status?: string; tipo?: string }>;
 
 export default function Prospeccao({ searchParams }: { searchParams: Busca }) {
   return (
@@ -17,9 +17,6 @@ export default function Prospeccao({ searchParams }: { searchParams: Busca }) {
       <div className="adm-cabeca">
         <h1>Prospecção no Google</h1>
         <span className="prosp-atalho">
-          <Link href="/admin/prospeccao/abordagem" className="adm-botao-fita adm-pequeno">
-            Modo abordagem
-          </Link>
           <Link href="/admin" className="rotulo">
             ← Contatos do site
           </Link>
@@ -68,12 +65,26 @@ async function Conteudo({ searchParams }: { searchParams: Busca }) {
   await exigirAdmin();
   if (usandoArquivoLocal()) return <p>Configure o Supabase para usar a prospecção.</p>;
   const sp = await searchParams;
+  const tipo = tipoValido(sp.tipo);
   // a lista vem inteira e os filtros rodam no navegador, sem recarregar a página
-  const lista = (await listarProspects({})).map(paraTela);
+  const lista = (await listarProspects({ tipo })).map(paraTela);
   return (
     <>
-      <FormBusca segmento={sp.segmento} local={sp.local} />
-      <ListaLeads key={`${sp.segmento ?? ""}|${sp.local ?? ""}|${lista.length}`} leads={lista} segmentoInicial={sp.segmento} localInicial={sp.local} />
+      <div className="prosp-abas-linha">
+        <nav className="prosp-abas" aria-label="O que prospectar">
+          <Link href="/admin/prospeccao" aria-current={tipo === "cliente" ? "page" : undefined}>
+            Clientes <small>negócios sem site</small>
+          </Link>
+          <Link href="/admin/prospeccao?tipo=agencia" aria-current={tipo === "agencia" ? "page" : undefined}>
+            Agências <small>parceria white label</small>
+          </Link>
+        </nav>
+        <Link href={tipo === "agencia" ? "/admin/prospeccao/abordagem?tipo=agencia" : "/admin/prospeccao/abordagem"} className="adm-botao-fita adm-pequeno">
+          Abordar {tipo === "agencia" ? "agências" : "clientes"}
+        </Link>
+      </div>
+      <FormBusca key={tipo} tipo={tipo} segmento={sp.segmento} local={sp.local} />
+      <ListaLeads key={`${tipo}|${sp.segmento ?? ""}|${sp.local ?? ""}|${lista.length}`} leads={lista} segmentoInicial={sp.segmento} localInicial={sp.local} />
     </>
   );
 }

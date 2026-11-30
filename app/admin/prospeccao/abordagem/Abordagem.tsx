@@ -13,7 +13,7 @@ function linkWhats(tel: string | null, texto: string) {
   return `https://wa.me/55${d}?text=${encodeURIComponent(texto)}`;
 }
 
-export function Abordagem({ itens, enviadosHoje, filtro }: { itens: Item[]; enviadosHoje: number; filtro: string }) {
+export function Abordagem({ itens, enviadosHoje, filtro, voltar = "/admin/prospeccao" }: { itens: Item[]; enviadosHoje: number; filtro: string; voltar?: string }) {
   const [i, setI] = useState(0);
   const [feitos, setFeitos] = useState(enviadosHoje);
   const [textos, setTextos] = useState<Record<string, string>>({});
@@ -42,7 +42,7 @@ export function Abordagem({ itens, enviadosHoje, filtro }: { itens: Item[]; envi
           {feitos} contato{feitos === 1 ? "" : "s"} hoje. Os acompanhamentos voltam para cá 2 dias depois da primeira mensagem.
           Para ter mais leads, faça uma nova busca na prospecção.
         </p>
-        <a className="adm-botao-fita adm-pequeno" href="/admin/prospeccao">
+        <a className="adm-botao-fita adm-pequeno" href={voltar}>
           Buscar mais leads
         </a>
       </div>

@@ -2,12 +2,12 @@ import { Suspense } from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { exigirAdmin } from "@/lib/admin";
-import { filaAbordagem, mensagemAbordagem } from "@/lib/prospeccao";
+import { filaAbordagem, mensagemAbordagem, tipoValido } from "@/lib/prospeccao";
 import { Abordagem } from "./Abordagem";
 
 export const metadata: Metadata = { title: "Modo abordagem" };
 
-type Busca = Promise<{ segmento?: string; local?: string }>;
+type Busca = Promise<{ segmento?: string; local?: string; tipo?: string }>;
 
 export default function Pagina({ searchParams }: { searchParams: Busca }) {
   return (
@@ -28,7 +28,9 @@ export default function Pagina({ searchParams }: { searchParams: Busca }) {
 async function Fila({ searchParams }: { searchParams: Busca }) {
   await exigirAdmin();
   const sp = await searchParams;
-  const { fila, enviadosHoje } = await filaAbordagem({ segmento: sp.segmento, local: sp.local });
+  const tipo = tipoValido(sp.tipo);
+  const { fila, enviadosHoje } = await filaAbordagem({ segmento: sp.segmento, local: sp.local, tipo });
   const itens = fila.map((p) => ({ ...p, mensagem: mensagemAbordagem(p, p.etapa) }));
-  return <Abordagem itens={itens} enviadosHoje={enviadosHoje} filtro={[sp.segmento, sp.local].filter(Boolean).join(" em ")} />;
+  const filtro = [tipo === "agencia" ? "agências" : "", [sp.segmento, sp.local].filter(Boolean).join(" em ")].filter(Boolean).join(" · ");
+  return <Abordagem itens={itens} enviadosHoje={enviadosHoje} filtro={filtro} voltar={tipo === "agencia" ? "/admin/prospeccao?tipo=agencia" : "/admin/prospeccao"} />;
 }

@@ -24,6 +24,12 @@ const CAMPOS = [
 export const STATUS_PROSPECT = ["novo", "contatado", "interessado", "descartado", "cliente"] as const;
 export type StatusProspect = (typeof STATUS_PROSPECT)[number];
 
+/** cliente = negócio sem site (venda direta); agencia = agência de marketing (parceria white label). */
+export const TIPOS_PROSPECT = ["cliente", "agencia"] as const;
+export type TipoProspect = (typeof TIPOS_PROSPECT)[number];
+export const tipoValido = (t?: string | null): TipoProspect => (t === "agencia" ? "agencia" : "cliente");
+export const SEGMENTO_AGENCIA_PADRAO = "agência de marketing digital";
+
 export type Prospect = {
   place_id: string;
   nome: string;
@@ -41,6 +47,7 @@ export type Prospect = {
   pontuacao: number;
   motivos: string[];
   status: StatusProspect;
+  tipo: TipoProspect;
   observacao: string | null;
   criado_em: string;
 };
@@ -153,6 +160,67 @@ export function pontuar(l: Lugar) {
   };
 }
 
+/**
+ * Agências de marketing (parceria white label). Ao contrário dos clientes, ter site é esperado.
+ * Corte: funcionando e com telefone. Pontuam mais: celular (WhatsApp), site próprio, perfil ativo e bem avaliado,
+ * e tamanho pequeno ou médio (poucas avaliações), que costuma terceirizar desenvolvimento.
+ */
+export function pontuarAgencia(l: Lugar) {
+  if (l.businessStatus && l.businessStatus !== "OPERATIONAL") return null;
+  const telefone = l.nationalPhoneNumber ?? l.internationalPhoneNumber;
+  if (!telefone) return null;
+  const site = analisarSite(l.websiteUri);
+  const motivos: string[] = [];
+  let p = 20;
+  motivos.push("Telefone no perfil");
+  const celular = ehCelular(telefone);
+  if (celular) {
+    p += 30;
+    motivos.push("Celular (WhatsApp provável)");
+  }
+  if (site.proprio) {
+    p += 15;
+    motivos.push("Tem site próprio");
+  }
+  if (site.instagram) {
+    p += 5;
+    motivos.push("Instagram no perfil");
+  }
+  const datas = (l.reviews ?? []).map((r) => Date.parse(r.publishTime ?? "")).filter((n) => !Number.isNaN(n));
+  const ultima = datas.length ? Math.max(...datas) : null;
+  const dias = ultima ? (Date.now() - ultima) / DIA : null;
+  if (dias !== null && dias <= 90) {
+    p += 15;
+    motivos.push("Avaliação nos últimos 3 meses");
+  } else if (dias !== null && dias <= 180) {
+    p += 8;
+    motivos.push("Avaliação nos últimos 6 meses");
+  }
+  const n = l.userRatingCount ?? 0;
+  if (n > 0 && n <= 80) {
+    p += 10;
+    motivos.push("Agência pequena ou média");
+  }
+  if ((l.rating ?? 0) >= 4.5) {
+    p += 5;
+    motivos.push(`Bem avaliada (${l.rating?.toFixed(1)})`);
+  }
+  return {
+    nome: l.displayName?.text ?? "Sem nome",
+    endereco: l.formattedAddress ?? null,
+    telefone,
+    celular,
+    site: l.websiteUri ?? null,
+    instagram: site.instagram,
+    maps_url: l.googleMapsUri ?? null,
+    nota_google: l.rating ?? null,
+    avaliacoes: l.userRatingCount ?? null,
+    ultima_atividade: ultima ? new Date(ultima).toISOString() : null,
+    pontuacao: Math.min(100, p),
+    motivos,
+  };
+}
+
 async function buscarPagina(texto: string, token?: string) {
   const chave = process.env.GOOGLE_PLACES_API_KEY;
   if (!chave) throw new Error("GOOGLE_PLACES_API_KEY não configurada na Vercel.");
@@ -169,11 +237,11 @@ async function buscarPagina(texto: string, token?: string) {
   return (await r.json()) as { places?: Lugar[]; nextPageToken?: string };
 }
 
-export type ResultadoBusca = { lidos: number; aproveitados: number; novos: number; jaSalvos: number };
+export type ResultadoBusca = { lidos: number; aproveitados: number; novos: number; jaSalvos: number; tipo: TipoProspect };
 
 /** Busca ativa: lê até 60 empresas, filtra, pontua e salva as 10 melhores que ainda não estavam na base. */
-export async function prospectar(segmento: string, local: string, quantidade = 10): Promise<ResultadoBusca> {
-  const seg = segmento.trim().slice(0, 80);
+export async function prospectar(segmento: string, local: string, quantidade = 10, tipo: TipoProspect = "cliente"): Promise<ResultadoBusca> {
+  const seg = (segmento.trim() || (tipo === "agencia" ? SEGMENTO_AGENCIA_PADRAO : "")).slice(0, 80);
   const loc = local.trim().slice(0, 80);
   if (!seg || !loc) throw new Error("Informe o segmento e o local.");
   const texto = `${seg} em ${loc}`;
@@ -194,8 +262,9 @@ export async function prospectar(segmento: string, local: string, quantidade = 1
   if (e1) throw new Error(`Não consegui ler a base: ${e1.message}`);
   const salvos = new Set((existentes ?? []).map((x) => x.place_id as string));
 
+  const nota = tipo === "agencia" ? pontuarAgencia : pontuar;
   const avaliados = lugares
-    .map((l) => ({ id: l.id, p: pontuar(l) }))
+    .map((l) => ({ id: l.id, p: nota(l) }))
     .filter((x): x is { id: string; p: NonNullable<ReturnType<typeof pontuar>> } => !!x.p);
   const novos = avaliados
     .filter((x) => !salvos.has(x.id))
@@ -203,14 +272,14 @@ export async function prospectar(segmento: string, local: string, quantidade = 1
     .slice(0, quantidade);
 
   if (novos.length) {
-    const { error } = await db.from("prospects").insert(novos.map((x) => ({ place_id: x.id, segmento: seg, local: loc, ...x.p })));
+    const { error } = await db.from("prospects").insert(novos.map((x) => ({ place_id: x.id, segmento: seg, local: loc, tipo, ...x.p })));
     if (error) throw new Error(`Não consegui salvar: ${error.message}`);
   }
-  return { lidos: lugares.length, aproveitados: avaliados.length, novos: novos.length, jaSalvos: avaliados.length - avaliados.filter((x) => !salvos.has(x.id)).length };
+  return { lidos: lugares.length, aproveitados: avaliados.length, novos: novos.length, jaSalvos: avaliados.length - avaliados.filter((x) => !salvos.has(x.id)).length, tipo };
 }
 
-export async function listarProspects(f: { segmento?: string; local?: string; status?: string }) {
-  let q = exigirSupabase().from("prospects").select("*").order("pontuacao", { ascending: false }).order("criado_em", { ascending: false }).limit(1000);
+export async function listarProspects(f: { segmento?: string; local?: string; status?: string; tipo?: TipoProspect }) {
+  let q = exigirSupabase().from("prospects").select("*").eq("tipo", f.tipo ?? "cliente").order("pontuacao", { ascending: false }).order("criado_em", { ascending: false }).limit(1000);
   if (f.segmento) q = q.ilike("segmento", `%${f.segmento}%`);
   if (f.local) q = q.ilike("local", `%${f.local}%`);
   if (f.status && (STATUS_PROSPECT as readonly string[]).includes(f.status)) q = q.eq("status", f.status);
@@ -231,13 +300,14 @@ const DIAS_ACOMPANHAR = 2;
 export type ItemFila = Prospect & { etapa: "primeira" | "acompanhamento"; tentativas: number; contatado_em: string | null };
 
 /** Fila do dia: primeiro os acompanhamentos vencidos, depois os novos por pontuação. Pulados vão para o fim. */
-export async function filaAbordagem(f: { segmento?: string; local?: string }) {
+export async function filaAbordagem(f: { segmento?: string; local?: string; tipo?: TipoProspect }) {
   const db = exigirSupabase();
   const limite = new Date(Date.now() - DIAS_ACOMPANHAR * DIA).toISOString();
   // começo do dia em Brasília (UTC-3)
   const inicioDia = new Date(Math.floor((Date.now() - 3 * 3600_000) / DIA) * DIA + 3 * 3600_000).toISOString();
-  let qAcomp = db.from("prospects").select("*").eq("status", "contatado").eq("tentativas", 1).lte("contatado_em", limite);
-  let qNovos = db.from("prospects").select("*").eq("status", "novo");
+  const tipo = f.tipo ?? "cliente";
+  let qAcomp = db.from("prospects").select("*").eq("tipo", tipo).eq("status", "contatado").eq("tentativas", 1).lte("contatado_em", limite);
+  let qNovos = db.from("prospects").select("*").eq("tipo", tipo).eq("status", "novo");
   if (f.segmento) {
     qAcomp = qAcomp.ilike("segmento", `%${f.segmento}%`);
     qNovos = qNovos.ilike("segmento", `%${f.segmento}%`);
@@ -273,9 +343,10 @@ export function modeloDoSegmento(segmento: string): { link: string; tipo: string
 }
 
 export function mensagemAbordagem(
-  p: Pick<Prospect, "nome" | "segmento" | "local"> & { instagram?: string | null },
+  p: Pick<Prospect, "nome" | "segmento" | "local"> & { instagram?: string | null; tipo?: TipoProspect | string | null },
   etapa: "primeira" | "acompanhamento",
 ) {
+  if (p.tipo === "agencia") return mensagemAgencia(p.nome, etapa);
   const m = modeloDoSegmento(p.segmento);
   const modelo = m.tipo ? `Olha o modelo que a gente fez pra ${m.tipo}: ${m.link}` : `Olha alguns modelos que a gente já fez: ${m.link}`;
   if (etapa === "acompanhamento") {
@@ -286,6 +357,14 @@ export function mensagemAbordagem(
     return `Oi! Vi a ${p.nome} no Google e no Instagram e notei que não tem um site onde o cliente veja serviços, horários e fotos antes de chamar.\n\n${oferta}`;
   }
   return `Oi! Vi a ${p.nome} no Google e não encontrei um site de vocês, um lugar onde o cliente veja serviços, horários e fotos antes de chamar.\n\n${oferta}`;
+}
+
+/** Parceria white label: a agência vende, a Kriai desenvolve por trás com a marca da agência. */
+export function mensagemAgencia(nome: string, etapa: "primeira" | "acompanhamento") {
+  if (etapa === "acompanhamento") {
+    return `Oi, pessoal da ${nome}! Passando pra deixar alguns trabalhos nossos: https://www.kriai.online/portfolio\n\nSe aparecer um projeto de site, landing page ou sistema que vocês não queiram fazer aí dentro, a gente desenvolve com a marca de vocês e no valor combinado. Sem compromisso!`;
+  }
+  return `Oi, pessoal da ${nome}! Tudo bem? Sou o Sérgio, da Kriai (kriai.online). A gente desenvolve landing pages, sites e sistemas sob medida.\n\nEstou buscando parceria com agências: vocês vendem para os clientes de vocês e a gente desenvolve por trás, com a marca de vocês (white label), prazo combinado e um valor fechado entre a gente.\n\nFaz sentido conversar? Posso te mandar alguns trabalhos.`;
 }
 
 export async function registrarEnvio(placeId: string) {

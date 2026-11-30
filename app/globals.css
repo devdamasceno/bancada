@@ -2273,6 +2273,14 @@ a.fechar { display: block; box-sizing: border-box; text-align: center; text-deco
 }
 .prosp-atalho { display: flex; gap: 0.6rem; align-items: center; }
 .prosp-atalho a { text-decoration: none; }
+.prosp-abas-linha { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 1rem; }
+.prosp-abas { display: inline-flex; gap: 0.25rem; padding: 0.25rem; border: var(--borda); border-radius: 4px; background: var(--chapa); }
+.prosp-abas a { display: grid; gap: 0.1rem; padding: 0.55rem 0.9rem; border-radius: 2px; text-decoration: none; color: var(--giz); font-weight: 700; line-height: 1.15; }
+.prosp-abas a small { font-weight: 400; font-size: 0.75rem; color: var(--cinza); }
+.prosp-abas a[aria-current="page"] small { color: inherit; opacity: 0.9; }
+.prosp-abas a[aria-current="page"] { background: var(--fita); color: var(--tinta-fita); }
+.prosp-abas a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+@media (max-width: 560px) { .prosp-abas { width: 100%; } .prosp-abas a { flex: 1; } .prosp-abas-linha > .adm-botao-fita { width: 100%; text-align: center; } }
 .prosp-regras {
   list-style: none;
   margin: 0;
