@@ -4,7 +4,7 @@
 export const seo = {
   titulo: "Criação de sites para pequenos negócios | Kriai",
   descricao:
-    "Criação de sites para pequenos negócios: landing page com WhatsApp a partir de R$ 397, no ar no mesmo dia. Também vídeo, logo e Perfil no Google.",
+    "Criação de sites para pequenos negócios: landing page com WhatsApp a partir de R$ 297, no ar no mesmo dia. Também vídeo, logo e Perfil no Google.",
   /** Descrição curta que aparece ao compartilhar o link (WhatsApp, Instagram, Facebook). */
   descricaoCompartilhar: "Site, vídeo, logo e Google para pequenos negócios. Landing page no ar no mesmo dia, com Pix ou cartão em até 3x.",
   chamadaImagem: "Propaganda de agência, no tamanho do seu negócio.",

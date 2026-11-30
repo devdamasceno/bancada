@@ -260,32 +260,32 @@ export async function filaAbordagem(f: { segmento?: string; local?: string }) {
   return { fila, enviadosHoje: hoje.count ?? 0 };
 }
 
-/** Exemplo do portfólio que combina com o segmento. */
-export function exemploDoSegmento(segmento: string) {
+/** Site modelo que combina com o segmento: o cliente vê algo pronto antes de comprar. */
+export function modeloDoSegmento(segmento: string): { link: string; tipo: string | null } {
   const s = segmento.toLowerCase();
-  if (/personal|academia|treino|fitness|crossfit|pilates/.test(s)) return "https://personal.kriai.online";
-  if (/barbe|salão|salao|cabel|beleza|estética|estetica|unha|manicure/.test(s)) return "https://barbearia.kriai.online";
-  if (/bolo|confeit|doce|padaria|café|cafe|brigadeiro/.test(s)) return "https://bolos.kriai.online";
-  if (/fisio|clínica|clinica|consult|dent|odonto|psic|nutri|terapia|saúde|saude/.test(s)) return "https://fisio.kriai.online";
-  if (/pizz|restaurante|lanch|hamburg|delivery|comida|marmit|açaí|acai/.test(s)) return "https://pizzaria.kriai.online";
-  if (/consórcio|consorcio|seguro|corretor|financ/.test(s)) return "https://joaobala.kriai.online";
-  return "https://www.kriai.online/portfolio";
+  if (/personal|academia|treino|fitness|crossfit|pilates/.test(s)) return { link: "https://personal.kriai.online", tipo: "personal trainer" };
+  if (/barbe|salão|salao|cabel|beleza|estética|estetica|unha|manicure/.test(s)) return { link: "https://barbearia.kriai.online", tipo: "barbearia" };
+  if (/bolo|confeit|doce|padaria|café|cafe|brigadeiro/.test(s)) return { link: "https://bolos.kriai.online", tipo: "confeitaria" };
+  if (/imóve|imove|imobili|corretor|corretora/.test(s)) return { link: "https://corretor.kriai.online", tipo: "corretor de imóveis" };
+  if (/fisio|clínica|clinica|consult|dent|odonto|psic|nutri|terapia|saúde|saude/.test(s)) return { link: "https://fisio.kriai.online", tipo: "clínica de fisioterapia" };
+  if (/pizz|restaurante|lanch|hamburg|delivery|comida|marmit|açaí|acai/.test(s)) return { link: "https://pizzaria.kriai.online", tipo: "pizzaria" };
+  return { link: "https://www.kriai.online/portfolio", tipo: null };
 }
 
 export function mensagemAbordagem(
   p: Pick<Prospect, "nome" | "segmento" | "local"> & { instagram?: string | null },
   etapa: "primeira" | "acompanhamento",
 ) {
+  const m = modeloDoSegmento(p.segmento);
+  const modelo = m.tipo ? `Olha o modelo que a gente fez pra ${m.tipo}: ${m.link}` : `Olha alguns modelos que a gente já fez: ${m.link}`;
   if (etapa === "acompanhamento") {
-    const exemplo = exemploDoSegmento(p.segmento);
-    return `Oi, pessoal da ${p.nome}! Passando só pra deixar o exemplo que comentei: ${exemplo}. Se fizer sentido, é só me chamar. Se não for o momento, sem problema!`;
+    return `Oi, pessoal da ${p.nome}! Conseguiram ver o modelo? ${m.link} O de vocês fica assim, com o nome, as fotos e os serviços de vocês, por R$ 297. Se fizer sentido, é só me chamar. Se não for o momento, sem problema!`;
   }
-  const oferta =
-    "A gente monta uma página rápida pra isso, com botão pro WhatsApp, a partir de R$ 397 e pronta no mesmo dia. Quer que eu te mostre como fica na prática?";
+  const oferta = `${modelo}\n\nO de vocês fica assim, com o nome, as fotos, os serviços e o botão do WhatsApp, por R$ 297 e no ar no mesmo dia. Quer que eu monte o de vocês?`;
   if (p.instagram) {
-    return `Oi! Vi a ${p.nome} no Google e no Instagram e notei que não tem um lugar onde o cliente veja serviços, horários e fotos antes de chamar. ${oferta}`;
+    return `Oi! Vi a ${p.nome} no Google e no Instagram e notei que não tem um site onde o cliente veja serviços, horários e fotos antes de chamar.\n\n${oferta}`;
   }
-  return `Oi! Vi a ${p.nome} no Google e não encontrei um site de vocês, um lugar onde o cliente veja serviços, horários e fotos antes de chamar. ${oferta}`;
+  return `Oi! Vi a ${p.nome} no Google e não encontrei um site de vocês, um lugar onde o cliente veja serviços, horários e fotos antes de chamar.\n\n${oferta}`;
 }
 
 export async function registrarEnvio(placeId: string) {
