@@ -166,34 +166,35 @@ function Precos() {
           <p className="apoio">{t.precos.texto}</p>
         </div>
         <div>
-          <table className="tabela-precos">
-            <caption className="sr-only">Preços de entrada dos serviços da {marca.nome}</caption>
-            <tbody>
-              {servicos.map((s) => (
-                <tr key={s.id}>
-                  <th scope="row">
-                    {s.nome}
-                    <small>
-                      {s.inclui} {s.prazo === "mensal" ? "Todo mês." : `Pronto ${s.prazo.startsWith("no ") ? s.prazo : `em ${s.prazo}`}.`}
-                    </small>
-                  </th>
-                  <td>
-                    <em>a partir de</em> {formatarReais(s.aPartirDe)}
-                    {s.unidade && <small>{s.unidade}</small>}
-                    {s.id === "site" && (
-                      <ul className="planos-site" aria-label="Planos do site">
-                        {planosSite.map((pl) => (
-                          <li key={pl.id}>
-                            <b>{pl.preco}</b> {pl.nome.toLowerCase()}
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <ul className="precos" aria-label={`Preços de entrada dos serviços da ${marca.nome}`}>
+            {servicos.map((s) => (
+              <li key={s.id} className={s.id === "site" ? "preco preco-site" : "preco"}>
+                <div className="preco-topo">
+                  <h3 className="preco-nome">{s.nome}</h3>
+                  <p className="preco-valor">
+                    <em>a partir de</em>
+                    <span>
+                      {formatarReais(s.aPartirDe)}
+                      {s.unidade && <small> {s.unidade}</small>}
+                    </span>
+                  </p>
+                </div>
+                <p className="preco-inclui">{s.id === "site" ? s.inclui.split(" Planos:")[0] : s.inclui}</p>
+                <p className="preco-prazo">{s.prazo === "mensal" ? "Todo mês" : `Pronto ${s.prazo.startsWith("no ") ? s.prazo : `em ${s.prazo}`}`}</p>
+                {s.id === "site" && (
+                  <ul className="planos-site" aria-label="Planos do site">
+                    {planosSite.map((pl) => (
+                      <li key={pl.id} className={pl.recorrente ? "destaque" : ""}>
+                        <span className="plano-nome">{pl.nome}</span>
+                        <b>{pl.preco}</b>
+                        <small>{pl.detalhe}</small>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </li>
+            ))}
+          </ul>
           <p className="nota">{t.precos.rodape}</p>
         </div>
       </div>
