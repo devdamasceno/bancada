@@ -61,6 +61,29 @@ export async function criarPreferencia(p: {
 }
 
 /**
+ * Link de pagamento avulso (Checkout Pro), criado no painel para cobrar fora do fluxo do pedido.
+ * Parcelamento com juros pagos pelo cliente (padrão do Mercado Pago): quem vende recebe o valor do link,
+ * descontada só a tarifa do Mercado Pago. A referência "avulso-…" faz o aviso (webhook) ignorar o pagamento.
+ */
+export async function criarLinkAvulso(p: { titulo: string; valor: number; parcelas: number; baseUrl: string }): Promise<Preferencia & { referencia: string }> {
+  const referencia = `avulso-${Date.now().toString(36)}`;
+  const r = await fetch(`${API}/checkout/preferences`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${token()}`, "Content-Type": "application/json", "X-Idempotency-Key": referencia },
+    body: JSON.stringify({
+      items: [{ id: referencia, title: p.titulo, quantity: 1, unit_price: p.valor, currency_id: "BRL" }],
+      external_reference: referencia,
+      back_urls: { success: p.baseUrl, pending: p.baseUrl, failure: p.baseUrl },
+      statement_descriptor: "KRIAI",
+      payment_methods: { installments: p.parcelas },
+    }),
+  });
+  if (!r.ok) throw new Error(`Mercado Pago (link) respondeu ${r.status}: ${await r.text()}`);
+  const d = await r.json();
+  return { id: d.id, link: d.init_point, referencia };
+}
+
+/**
  * Plano de assinatura mensal do pedido (preapproval_plan). Um plano por pedido: o id do plano fica salvo
  * no pedido e é por ele que a assinatura feita no checkout volta para o pedido certo.
  * O checkout do plano pede o e-mail e o cartão do cliente no próprio Mercado Pago.

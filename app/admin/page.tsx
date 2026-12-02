@@ -59,6 +59,9 @@ async function Lista({ searchParams }: { searchParams: PageProps<"/admin">["sear
           <Link href="/admin/prospeccao" className="adm-botao-fita adm-pequeno">
             Prospectar no Google
           </Link>
+          <Link href="/admin/links" className="botao botao-neutro adm-pequeno">
+            Link de pagamento
+          </Link>
           <BotaoSair />
         </span>
       </div>
