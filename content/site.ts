@@ -241,6 +241,9 @@ export const ficha = {
 
 /* ---------- privacidade ---------- */
 
+/** Política de privacidade (página /privacidade). Mude a versão sempre que o texto mudar. */
+export const privacidade = { versao: "2026-12-02" };
+
 export const secaoDados = {
   guardamos: [
     "Tudo o que você escreve no atendimento e as respostas do assistente, salvos enquanto a conversa acontece, mesmo que você não envie o pedido.",
