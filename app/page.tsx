@@ -89,10 +89,6 @@ function Hero() {
         <RoboFundo className="hero-robo" />
         <MarcasDeCorte />
         <div className="hero-texto">
-          <p className="hero-selo">
-            <i aria-hidden="true" />
-            {t.selo}
-          </p>
           <h1 id="titulo" className="titulo-hero">
             {t.titulo} <mark>{t.tituloMarca}</mark>
           </h1>

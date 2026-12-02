@@ -3,7 +3,6 @@
 // Itens com [SUBSTITUIR] precisam de dado real antes de publicar.
 
 export const landing = {
-  selo: "Sites para pequenos negócios",
   titulo: "Quando o cliente procurar, ele vai",
   tituloMarca: "achar você.",
   subtitulo:
