@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { after } from "next/server";
-import { marca, planoDoSite } from "@/content/site";
+import Link from "next/link";
+import { marca, planoDoSite, termos } from "@/content/site";
 import { Topo } from "@/components/Marca";
 import { Rodape } from "@/components/Rodape";
 import { obterEstadoPedido, usandoArquivoLocal } from "@/lib/db";
@@ -116,6 +117,11 @@ async function Estado({ params, searchParams }: { params: Params; searchParams: 
                 <a className="botao" href={p.mpLink}>
                   {plano.recorrente ? `Assinar por ${plano.preco}` : "Pagar com Mercado Pago"}
                 </a>
+              </p>
+            )}
+            {!processando && (
+              <p className="rotulo">
+                {termos.aceite} <Link href="/termos">{termos.link}</Link>.
               </p>
             )}
           </>

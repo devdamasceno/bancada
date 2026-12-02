@@ -165,7 +165,7 @@ function Precos() {
           </h2>
           <p className="apoio">{t.precos.texto}</p>
         </div>
-        <div>
+        <div className="precos-caixa">
           <ul className="precos" aria-label={`Preços de entrada dos serviços da ${marca.nome}`}>
             {servicos.map((s) => (
               <li key={s.id} className={s.id === "site" ? "preco preco-site" : "preco"}>

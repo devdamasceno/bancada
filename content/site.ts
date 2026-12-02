@@ -126,6 +126,13 @@ export const planosSite: Plano[] = [
 ];
 
 export const PLANO_PADRAO: PlanoId = "mensal";
+
+/** Termos de contratação (página /termos). Mude a versão sempre que o texto mudar. */
+export const termos = {
+  versao: "2026-12-02",
+  aceite: "Ao pagar ou assinar, você concorda com os",
+  link: "Termos de contratação",
+};
 export const planoDoSite = (id?: string | null) => planosSite.find((p) => p.id === id) ?? planosSite.find((p) => p.id === PLANO_PADRAO)!;
 
 /* ---------- abertura em vídeo ---------- */

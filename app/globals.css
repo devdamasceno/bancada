@@ -430,25 +430,28 @@
   border-color: var(--ciano);
 }
 
-/* tabela de preços (lista de cartões: lê bem no celular e no computador) */
-.precos { list-style: none; margin: 0; padding: 0; border-top: var(--borda); }
-.preco { padding: 18px 0; border-bottom: var(--borda); display: grid; gap: 6px; }
-.preco-topo { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+/* tabela de preços: cartões (o do site ocupa a linha toda; os outros em duas colunas no computador) */
+.precos-caixa { container-type: inline-size; min-width: 0; }
+.precos { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.preco { display: grid; gap: 8px; align-content: start; padding: 18px; border: var(--borda); background: var(--papel); }
+.preco-topo { display: grid; gap: 4px; }
 .preco-nome { margin: 0; font-size: 1.1rem; font-weight: 700; }
-.preco-valor { margin: 0; text-align: right; flex: 0 0 auto; }
-.preco-valor em { display: block; font: 400 0.78rem/1.2 var(--f-display); font-style: normal; color: var(--cinza); }
+.preco-valor { margin: 0; }
+.preco-valor em { margin-right: 6px; font: 400 0.8rem/1.2 var(--f-display); font-style: normal; color: var(--cinza); }
 .preco-valor span { font: 900 1.6rem/1 var(--f-titulo); white-space: nowrap; }
 .preco-valor small { font: 400 0.8rem/1 var(--f-display); color: var(--cinza); }
 .preco-inclui { margin: 0; max-width: 60ch; color: var(--cinza); font-size: 0.9rem; line-height: 1.5; }
-.preco-prazo { margin: 0; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
-.preco-site { padding-bottom: 22px; }
-@media (min-width: 641px) {
-  .preco { grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; }
-  .preco-topo { display: contents; }
-  .preco-nome { grid-column: 1; grid-row: 1; }
-  .preco-valor { grid-column: 2; grid-row: 1 / span 3; }
-  .preco-inclui, .preco-prazo { grid-column: 1; }
-  .planos-site { grid-column: 1 / -1; }
+.preco-prazo { margin: 0; justify-self: start; padding: 4px 8px; background: var(--amarelo-claro); font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
+.preco-site { background: var(--chapa); }
+@container (min-width: 600px) {
+  .precos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .preco-site { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; }
+  .preco-site .preco-topo { display: contents; }
+  .preco-site .preco-nome { grid-column: 1; grid-row: 1; }
+  .preco-site .preco-valor { grid-column: 2; grid-row: 1 / span 3; text-align: right; }
+  .preco-site .preco-valor em { display: block; margin: 0 0 2px; }
+  .preco-site .preco-inclui, .preco-site .preco-prazo { grid-column: 1; }
+  .preco-site .planos-site { grid-column: 1 / -1; }
 }
 /* campanhas: provas com ficha técnica */
 .caso {
@@ -2148,7 +2151,7 @@
     grid-template-columns: minmax(0, 1fr);
   }
   .preco-valor span {
-    font-size: 1.35rem;
+    font-size: 1.45rem;
   }
 }
 
@@ -2413,17 +2416,14 @@ a.fechar { display: block; box-sizing: border-box; text-align: center; text-deco
 .hero-siga a { border-bottom-color: var(--tinta, #141414); }
 
 /* planos do site na tabela de preços */
-.planos-site { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-.planos-site li { display: grid; gap: 2px; align-content: start; padding: 12px; border: 1px solid var(--risco); background: var(--chapa); }
+.planos-site { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+@container (min-width: 560px) { .planos-site { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.planos-site li { display: grid; gap: 2px; align-content: start; padding: 12px; border: 1px solid var(--risco); background: var(--papel); }
 .planos-site li.destaque { border: var(--borda); background: var(--papel); box-shadow: 4px 4px 0 var(--fita); }
 .planos-site .plano-nome { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--cinza); }
 .planos-site b { font: 900 1.35rem/1.1 var(--f-titulo); color: var(--giz); white-space: nowrap; }
 .planos-site small { font-size: 0.78rem; line-height: 1.35; color: var(--cinza); }
-@media (max-width: 640px) {
-  .preco-topo { flex-direction: column; align-items: flex-start; gap: 4px; }
-  .preco-valor { text-align: left; }
-  .preco-valor em { display: inline; margin-right: 6px; }
-  .planos-site { grid-template-columns: minmax(0, 1fr); }
+@container (max-width: 559px) {
   .planos-site li { grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 12px; }
   .planos-site .plano-nome { grid-column: 1; grid-row: 1; }
   .planos-site b { grid-column: 2; grid-row: 1 / span 2; }

@@ -55,6 +55,11 @@ export const contexto = {
         "Usamos IA de ponta a ponta para ganhar velocidade e baixar o preço: o site é criado e publicado automaticamente, seguindo o que você combinou com a Kria, com identidade própria para o seu negócio. A equipe acompanha cada entrega e a gente ajusta do seu jeito: cor, imagens, textos.",
     },
     {
+      pergunta: "Posso cancelar?",
+      resposta:
+        "Pode. Nos primeiros 7 dias você desiste sem custo e recebe o dinheiro de volta. No plano mensal, a fidelidade é de 12 meses: cancelando antes, há multa de 30% das mensalidades que faltam; depois disso, cancela quando quiser. Tudo está nos Termos de contratação, no rodapé do site.",
+    },
+    {
       pergunta: "E se eu não gostar?",
       resposta: "No site, a gente ajusta do seu jeito: cor, imagens, textos. Nos outros serviços, 1 rodada de ajustes vem incluída antes da entrega final, e ajustes extras entram no orçamento.",
     },

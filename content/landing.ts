@@ -87,6 +87,7 @@ export const landing = {
     agencia: "Agência",
     contato: "Contato",
     privacidade: "Privacidade",
+    termos: "Termos de contratação",
     cookies: "Preferências de cookies",
     assinatura: "Atendimento e criação 100% automatizados, acompanhados pela nossa equipe.",
   },

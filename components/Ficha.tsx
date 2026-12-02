@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ficha as t, formatarReais, planoDoSite, servicos } from "@/content/site";
+import { ficha as t, formatarReais, planoDoSite, servicos, termos } from "@/content/site";
 import { CAMPOS_EXTRAS, CAMPOS_PROGRESSO, CAMPOS_TEXTO, camposPreenchidos, prontaParaEnviar, type Ficha as TFicha } from "@/lib/ficha";
 
 type Props = {
@@ -113,6 +113,13 @@ export function Ficha(p: Props) {
               </a>
               <small className="ficha-dica">
                 {recorrente ? t.assinarDica : t.pagarDica} <a href={p.pagamento.acompanhar}>{t.acompanhar}</a>
+              </small>
+              <small className="ficha-dica">
+                {termos.aceite}{" "}
+                <a href="/termos" target="_blank" rel="noopener">
+                  {termos.link}
+                </a>
+                .
               </small>
             </>
           ) : (

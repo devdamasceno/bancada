@@ -39,6 +39,9 @@ export function Rodape() {
                 </li>
               ))}
               <li>
+                <Link href="/termos">{t.rodape.termos}</Link>
+              </li>
+              <li>
                 <Link href="/privacidade">{t.rodape.privacidade}</Link>
               </li>
               <li>
