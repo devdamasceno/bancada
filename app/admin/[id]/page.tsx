@@ -1,7 +1,7 @@
 import { Fragment, Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ficha as rotulos, servicos } from "@/content/site";
+import { ficha as rotulos, servicos, formatarReais } from "@/content/site";
 import { exigirAdmin } from "@/lib/admin";
 import { obterEstadoPedido, obterLead } from "@/lib/db";
 import { linkWhatsApp } from "@/lib/notificacao";
@@ -185,7 +185,7 @@ async function Detalhe({ params }: { params: PageProps<"/admin/[id]">["params"] 
               <dt>Pagamento</dt>
               <dd>
                 {pedido.pagamentoStatus === "aprovado"
-                  ? `aprovado${pedido.pagoEm ? ` em ${dataHora(pedido.pagoEm)}` : ""} · R$ ${pedido.valorCobrado}`
+                  ? `aprovado${pedido.pagoEm ? ` em ${dataHora(pedido.pagoEm)}` : ""} · ${formatarReais(Number(pedido.valorCobrado))}${pedido.ficha.plano === "mensal" ? "/mês" : ""}`
                   : pedido.pagamentoStatus}
               </dd>
               <dt>Site</dt>

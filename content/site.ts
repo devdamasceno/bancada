@@ -40,10 +40,11 @@ export const servicos: Servico[] = [
   {
     id: "site",
     nome: "Site",
-    aPartirDe: 397,
-    unidade: "",
-    inclui: "Site de 1 página (landing page) com botão de WhatsApp, formulário, versão para celular e 1 rodada de ajustes.",
-    foraDoPrecoDeEntrada: "Mais páginas, agendamento online, loja virtual, blog, domínio e hospedagem.",
+    aPartirDe: 29.9,
+    unidade: "por mês",
+    inclui:
+      "Site de 1 página com botão de WhatsApp, formulário e versão para celular, com hospedagem e ajustes do seu jeito (cor, imagens, textos). Planos: R$ 29,90 por mês (fidelidade de 12 meses), R$ 297 por ano ou R$ 397 em pagamento único.",
+    foraDoPrecoDeEntrada: "Mais páginas, agendamento online, loja virtual, blog e o registro do domínio (feito pelo cliente no Registro.br).",
     prazo: "no mesmo dia",
     gatilhos: ["site", "landing", "pagina", "loja", "e-commerce", "ecommerce", "agendamento", "cardapio", "portfolio", "blog", "dominio"],
   },
@@ -99,7 +100,33 @@ export const servicos: Servico[] = [
   },
 ];
 
-export const formatarReais = (v: number) => `R$ ${v.toLocaleString("pt-BR")}`;
+export const formatarReais = (v: number) =>
+  `R$ ${v.toLocaleString("pt-BR", { minimumFractionDigits: Number.isInteger(v) ? 0 : 2, maximumFractionDigits: 2 })}`;
+
+/* ---------- planos do site ---------- */
+
+export type PlanoId = "mensal" | "anual" | "unico";
+
+export type Plano = {
+  id: PlanoId;
+  nome: string;
+  valor: number;
+  /** Como o valor aparece: "R$ 29,90/mês". */
+  preco: string;
+  detalhe: string;
+  /** Assinatura no cartão (cobrança automática todo mês) ou pagamento avulso (Pix ou cartão em até 3x). */
+  recorrente: boolean;
+};
+
+/** Os três jeitos de pagar o site. O domínio .com.br é registrado pelo cliente e não entra no valor. */
+export const planosSite: Plano[] = [
+  { id: "mensal", nome: "Mensal", valor: 29.9, preco: "R$ 29,90/mês", detalhe: "No cartão, com fidelidade de 12 meses", recorrente: true },
+  { id: "anual", nome: "Anual", valor: 297, preco: "R$ 297/ano", detalhe: "Sai R$ 24,75 por mês · Pix ou cartão em até 3x", recorrente: false },
+  { id: "unico", nome: "Pagamento único", valor: 397, preco: "R$ 397", detalhe: "Paga uma vez só · Pix ou cartão em até 3x", recorrente: false },
+];
+
+export const PLANO_PADRAO: PlanoId = "mensal";
+export const planoDoSite = (id?: string | null) => planosSite.find((p) => p.id === id) ?? planosSite.find((p) => p.id === PLANO_PADRAO)!;
 
 /* ---------- abertura em vídeo ---------- */
 
@@ -180,8 +207,10 @@ export const ficha = {
   sucessoTitulo: "Pedido enviado",
   sucesso: (numero: string) => `Pedido nº ${numero}. Respondemos em até ${marca.prazoResposta} pelo contato da ficha.`,
   sucessoPagar: (numero: string) => `Pedido nº ${numero}. Falta só o pagamento: aprovou, o seu site começa a ser feito na hora.`,
-  pagar: (valor: string) => (valor ? `Pagar ${valor} com Mercado Pago` : "Pagar com Mercado Pago"),
+  pagar: (valor: string, recorrente = false) =>
+    recorrente ? `Assinar por ${valor || "R$ 29,90"}/mês` : valor ? `Pagar ${valor} com Mercado Pago` : "Pagar com Mercado Pago",
   pagarDica: "Pix ou cartão em até 3x, no ambiente seguro do Mercado Pago.",
+  assinarDica: "Cobrança mensal no cartão, no ambiente seguro do Mercado Pago. Fidelidade de 12 meses.",
   acompanhar: "Acompanhar o pedido",
   erroEnvio: "O pedido não foi enviado porque o servidor não respondeu. Tente de novo em instantes.",
   campos: {
@@ -196,6 +225,7 @@ export const ficha = {
     whatsapp: "WhatsApp",
     email: "E-mail",
     dominio: "Domínio",
+    plano: "Plano",
     registrador: "Onde registrou",
     briefing: "Site combinado",
     observacoes: "Observações",

@@ -4,6 +4,7 @@ import { COM_FALLBACK, FERRAMENTA_DOMINIO, FERRAMENTA_FICHA, FERRAMENTA_PAGAMENT
 import { anexarMensagens, criarConversa, obterConversa, salvarFicha, type MensagemSalva, type Meta } from "@/lib/db";
 import { normalizarDominio, verificarDominio } from "@/lib/dominio";
 import { fecharPedido } from "@/lib/fechamento";
+import { formatarReais } from "@/content/site";
 import { faltaParaFechar, mesclar, validarAtualizacao, valorMinimo, type Ficha } from "@/lib/ficha";
 import { notificarNovoContato, processarPedidoEnviado, temContato } from "@/lib/notificacao";
 
@@ -251,7 +252,9 @@ export async function POST(request: Request) {
                 resultados.push({
                   type: "tool_result",
                   tool_use_id: chamada.id,
-                  content: `Pedido nº ${f.numero} confirmado. O botão "Pagar ${f.valor ? `R$ ${f.valor}` : ""} com Mercado Pago" já apareceu na ficha (Pix ou cartão em até 3x). Não escreva o link no texto.`,
+                  content: f.recorrente
+                    ? `Pedido nº ${f.numero} confirmado no plano mensal. O botão "Assinar por R$ 29,90/mês" já apareceu na ficha: a assinatura é no cartão, pelo Mercado Pago, com fidelidade de 12 meses. Não escreva o link no texto.`
+                    : `Pedido nº ${f.numero} confirmado. O botão "Pagar ${f.valor ? formatarReais(f.valor) : ""} com Mercado Pago" já apareceu na ficha (Pix ou cartão em até 3x). Não escreva o link no texto.`,
                 });
               } catch (err) {
                 console.error("[atendimento] pagamento", id, err);

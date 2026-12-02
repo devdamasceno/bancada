@@ -2,7 +2,7 @@ import Link from "next/link";
 import { contexto } from "@/content/atendente";
 import { landing as t } from "@/content/landing";
 import { seo } from "@/content/seo";
-import { formatarReais, marca, servicos } from "@/content/site";
+import { formatarReais, marca, planosSite, servicos } from "@/content/site";
 import { Campanhas, Fechamento } from "@/components/Campanhas";
 import { BarraDeCores, MarcasDeCorte } from "@/components/Grafica";
 import { Modelos } from "@/components/Modelos";
@@ -180,6 +180,15 @@ function Precos() {
                   <td>
                     <em>a partir de</em> {formatarReais(s.aPartirDe)}
                     {s.unidade && <small>{s.unidade}</small>}
+                    {s.id === "site" && (
+                      <ul className="planos-site" aria-label="Planos do site">
+                        {planosSite.map((pl) => (
+                          <li key={pl.id}>
+                            <b>{pl.preco}</b> {pl.nome.toLowerCase()}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
                   </td>
                 </tr>
               ))}

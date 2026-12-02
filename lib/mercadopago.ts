@@ -1,7 +1,7 @@
 import "server-only";
 import { createHmac, timingSafeEqual } from "node:crypto";
 
-// Mercado Pago (Checkout Pro). Variáveis na Vercel:
+// Mercado Pago (Checkout Pro para Pix/cartão e Assinaturas para o plano mensal). Variáveis na Vercel:
 //   MERCADOPAGO_ACCESS_TOKEN   → Suas integrações > aplicação > Credenciais de produção > Access Token
 //   MERCADOPAGO_WEBHOOK_SECRET → Suas integrações > aplicação > Webhooks > Assinatura secreta (opcional: camada extra)
 const API = "https://api.mercadopago.com";
@@ -58,6 +58,61 @@ export async function criarPreferencia(p: {
   if (!r.ok) throw new Error(`Mercado Pago (preferência) respondeu ${r.status}: ${await r.text()}`);
   const d = await r.json();
   return { id: d.id, link: d.init_point };
+}
+
+/**
+ * Plano de assinatura mensal do pedido (preapproval_plan). Um plano por pedido: o id do plano fica salvo
+ * no pedido e é por ele que a assinatura feita no checkout volta para o pedido certo.
+ * O checkout do plano pede o e-mail e o cartão do cliente no próprio Mercado Pago.
+ */
+export async function criarAssinatura(p: {
+  conversaId: string;
+  numero: string;
+  titulo: string;
+  valorMensal: number;
+  baseUrl: string;
+}): Promise<Preferencia> {
+  const r = await fetch(`${API}/preapproval_plan`, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${token()}`,
+      "Content-Type": "application/json",
+      "X-Idempotency-Key": `plano-${p.conversaId}`,
+    },
+    body: JSON.stringify({
+      reason: p.titulo,
+      auto_recurring: { frequency: 1, frequency_type: "months", transaction_amount: p.valorMensal, currency_id: "BRL" },
+      back_url: `${p.baseUrl}/pedido/${p.conversaId}`,
+    }),
+  });
+  if (!r.ok) throw new Error(`Mercado Pago (assinatura) respondeu ${r.status}: ${await r.text()}`);
+  const d = await r.json();
+  return { id: d.id, link: d.init_point };
+}
+
+export type AssinaturaMP = {
+  id: string;
+  status: string; // pending, authorized, paused, cancelled
+  plano: string | null;
+  valor: number;
+  moeda: string;
+};
+
+/** Consulta a assinatura (preapproval) direto na API: é a fonte da verdade, o aviso só diz "mudou". */
+export async function consultarAssinatura(id: string): Promise<AssinaturaMP> {
+  const r = await fetch(`${API}/preapproval/${encodeURIComponent(id)}`, {
+    headers: { Authorization: `Bearer ${token()}` },
+    cache: "no-store",
+  });
+  if (!r.ok) throw new Error(`Mercado Pago (assinatura ${id}) respondeu ${r.status}`);
+  const d = await r.json();
+  return {
+    id: String(d.id),
+    status: d.status,
+    plano: d.preapproval_plan_id ?? null,
+    valor: Number(d.auto_recurring?.transaction_amount ?? 0),
+    moeda: d.auto_recurring?.currency_id ?? "BRL",
+  };
 }
 
 export type PagamentoMP = {

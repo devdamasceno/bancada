@@ -1,4 +1,4 @@
-import { servicos, type ServicoId } from "@/content/site";
+import { planosSite, servicos, type PlanoId, type ServicoId } from "@/content/site";
 
 /** Ficha do pedido, preenchida pela IA durante a conversa. Usada no servidor e no navegador. */
 export type Ficha = {
@@ -16,6 +16,8 @@ export type Ficha = {
   dominio?: string;
   /** Onde o domínio está ou vai ser registrado (Registro.br, Hostinger, GoDaddy...). Define o guia de DNS. */
   registrador?: string;
+  /** Plano escolhido para o site: mensal (assinatura), anual ou pagamento único. */
+  plano?: PlanoId;
   /** Estrutura, layout e estilo combinados com o cliente: é o que o gerador do site segue. */
   briefing?: string;
   observacoes?: string;
@@ -33,13 +35,14 @@ export const CAMPOS_TEXTO = [
   "email",
   "dominio",
   "registrador",
+  "plano",
   "briefing",
   "observacoes",
 ] as const;
 export type CampoTexto = (typeof CAMPOS_TEXTO)[number];
 
 /** Campos extras: não contam no progresso "x de 10". */
-const EXTRAS = ["dominio", "registrador", "briefing", "observacoes"] as const;
+const EXTRAS = ["dominio", "registrador", "plano", "briefing", "observacoes"] as const;
 type Extra = (typeof EXTRAS)[number];
 export const CAMPOS_EXTRAS: readonly Extra[] = EXTRAS;
 
@@ -84,6 +87,10 @@ export function validarAtualizacao(entrada: unknown): Partial<Ficha> | null {
     const v = (e[c] as string).trim().slice(0, c === "observacoes" || c === "briefing" ? 1500 : 200);
     // marcação vazada da chamada da ferramenta (ex.: "<parameter name=...>") invalida a entrada; a IA reenvia
     if (/<\/?[a-z][\w:-]*(\s[^>]*)?>/i.test(v)) return null;
+    if (c === "plano") {
+      if (v && planosSite.some((p) => p.id === v)) saida.plano = v as PlanoId;
+      continue;
+    }
     if (v) saida[c] = v;
   }
   return saida;
@@ -108,6 +115,7 @@ export function faltaParaFechar(f: Ficha): string[] {
   if (!f.nome) falta.push("nome");
   if (!f.email) falta.push("email (o link, a confirmação e o site no ar chegam por e-mail)");
   if (!f.whatsapp) falta.push("whatsapp");
+  if (!f.plano) falta.push('plano (pergunte qual dos três ela prefere: "mensal", "anual" ou "unico")');
   if (!f.briefing) falta.push("briefing (estrutura, layout e estilo combinados)");
   return falta;
 }

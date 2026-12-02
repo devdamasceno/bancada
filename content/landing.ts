@@ -13,7 +13,7 @@ export const landing = {
   botao: "Montar meu plano grátis",
   botaoHero: "Montar meu site",
   botaoSecundario: "Ver modelos",
-  nota: "Grátis e sem cadastro para montar o plano · Pix ou cartão em até 3x",
+  nota: "Site a partir de R$ 29,90 por mês · ou R$ 397 em pagamento único",
   siga: {
     titulo: "Siga a Kriai",
     texto:
@@ -37,7 +37,7 @@ export const landing = {
     texto:
       "Preço de entrada de cada serviço. Dá para começar por um e somar os outros depois. Projeto personalizado recebe orçamento sem compromisso.",
     rodape:
-      "Pix ou cartão em até 3x pelo Mercado Pago. A landing page é paga na hora e já sai hospedada em seunegocio.kriai.online. O domínio próprio (.com.br) fica no seu nome no Registro.br, cerca de R$ 40 por ano.",
+      "Site em três planos: R$ 29,90/mês no cartão (fidelidade de 12 meses), R$ 297/ano ou R$ 397 à vista, no Pix ou cartão em até 3x. Hospedagem e ajustes inclusos, e o site já sai no ar em seunegocio.kriai.online. O domínio próprio (.com.br) fica no seu nome no Registro.br, cerca de R$ 40 por ano.",
   },
 
   campanhas: {
@@ -60,8 +60,8 @@ export const landing = {
         texto: "Conte do seu negócio. Ela propõe as seções, o visual e os textos, mostra exemplos e confere se o seu domínio está livre.",
       },
       {
-        titulo: "Paga na hora, sem burocracia",
-        texto: "Pix ou cartão em até 3x pelo Mercado Pago. O e-mail de boas-vindas chega assim que o pagamento é aprovado.",
+        titulo: "Escolhe o plano e paga na hora",
+        texto: "R$ 29,90 por mês no cartão, R$ 297 por ano ou R$ 397 de uma vez, pelo Mercado Pago. O e-mail de boas-vindas chega assim que o pagamento é aprovado.",
       },
       {
         titulo: "A IA cria e publica o site",
@@ -69,7 +69,7 @@ export const landing = {
       },
       {
         titulo: "Ajuste e domínio próprio",
-        texto: "Peça a rodada de ajustes incluída e siga o passo a passo que mandamos para colocar o site no seu domínio.",
+        texto: "A gente ajusta do seu jeito: cor, imagens, textos. E manda o passo a passo para colocar o site no seu domínio.",
       },
     ],
     nota: "Vídeo, logo, Google ou um site maior? A Kria anota tudo e a equipe manda a proposta sem compromisso.",

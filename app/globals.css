@@ -2433,3 +2433,7 @@ a.fechar { display: block; box-sizing: border-box; text-align: center; text-deco
 .hero .k-grande .k-y { color: var(--tinta, #141414); opacity: 0.9; }
 .hero .gcard { box-shadow: 10px 10px 0 var(--magenta); }
 .hero-siga a { border-bottom-color: var(--tinta, #141414); }
+
+/* planos do site na tabela de preços */
+.planos-site { list-style: none; margin: 0.5rem 0 0; padding: 0; display: grid; gap: 0.15rem; font-size: 0.8rem; font-style: normal; font-weight: 400; color: var(--cinza); }
+.planos-site b { color: var(--giz); font-weight: 700; }

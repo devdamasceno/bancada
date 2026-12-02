@@ -417,6 +417,13 @@ export async function salvarCobranca(
   falhou("salvar a cobrança", error);
 }
 
+/** Pedido dono do plano de assinatura (o id do plano fica em mp_preferencia). */
+export async function pedidoPorPreferencia(preferencia: string) {
+  const { data, error } = await exigirSupabase().from("conversas").select("id").eq("mp_preferencia", preferencia).limit(1);
+  falhou("achar o pedido da assinatura", error);
+  return (data?.[0]?.id as string | undefined) ?? null;
+}
+
 /** O endereço provisório já está em uso por outro pedido? */
 export async function slugEmUso(slug: string) {
   const { data, error } = await exigirSupabase().from("conversas").select("id").eq("site_slug", slug).limit(1);

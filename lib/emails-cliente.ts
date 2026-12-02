@@ -111,7 +111,7 @@ export function emailSiteNoAr(p: EstadoPedido) {
   const dns = blocoDns(p);
   const html = moldura(
     `<h1 style="margin:0 0 12px;font-size:24px;line-height:1.25">${esc(nome)}, seu site está no ar! 🚀</h1>
-<p style="margin:0 0 16px">Confira em <a href="${esc(p.siteUrl ?? "")}" style="color:${COR.texto};font-weight:700">${esc(p.siteUrl ?? "")}</a>. Você tem 1 rodada de ajustes incluída: responda este e-mail ou chame no WhatsApp com tudo o que quer mudar, de uma vez.</p>
+<p style="margin:0 0 16px">Confira em <a href="${esc(p.siteUrl ?? "")}" style="color:${COR.texto};font-weight:700">${esc(p.siteUrl ?? "")}</a>. Quer mudar alguma coisa? A gente ajusta do seu jeito: cor, imagens, textos. É só responder este e-mail ou chamar no WhatsApp.</p>
 ${botao(p.siteUrl ?? "", "Ver meu site", COR.breu)}
 ${titulo2(p.dominio ? `Colocar o site em ${p.dominio}` : "Endereço próprio")}
 ${dns.html}
@@ -120,7 +120,7 @@ ${contatos()}`,
   );
   const texto = [
     `${nome}, seu site está no ar: ${p.siteUrl}`,
-    "Você tem 1 rodada de ajustes incluída: responda este e-mail ou chame no WhatsApp.",
+    "Quer mudar alguma coisa? A gente ajusta do seu jeito (cor, imagens, textos): responda este e-mail ou chame no WhatsApp.",
     p.dominio ? `Colocar o site em ${p.dominio}:\n${dns.texto}` : dns.texto,
     contatosTexto(),
   ].join("\n\n");

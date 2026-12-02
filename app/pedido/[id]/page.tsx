@@ -1,17 +1,21 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
-import { marca } from "@/content/site";
+import { after } from "next/server";
+import { marca, planoDoSite } from "@/content/site";
 import { Topo } from "@/components/Marca";
 import { Rodape } from "@/components/Rodape";
 import { obterEstadoPedido, usandoArquivoLocal } from "@/lib/db";
+import { confirmarAssinatura } from "@/lib/assinatura";
+import { iniciarGeracao, notificarPagamento } from "@/lib/automacao";
+import { mercadoPagoLigado } from "@/lib/mercadopago";
 
 export const metadata: Metadata = { title: "Seu pedido", robots: { index: false, follow: false } };
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 type Params = Promise<{ id: string }>;
-type Busca = Promise<{ status?: string; collection_status?: string }>;
+type Busca = Promise<{ status?: string; collection_status?: string; preapproval_id?: string }>;
 
 /** Página do pedido: o cliente volta do Mercado Pago para cá e acompanha pagamento, site e domínio. */
 export default function Pedido({ params, searchParams }: { params: Params; searchParams: Busca }) {
@@ -32,10 +36,31 @@ async function Estado({ params, searchParams }: { params: Params; searchParams: 
   const { id } = await params;
   const q = await searchParams;
   if (!UUID.test(id) || usandoArquivoLocal()) notFound();
-  const p = await obterEstadoPedido(id);
+  let p = await obterEstadoPedido(id);
   if (!p || p.status !== "enviado") notFound();
 
-  const voltouAprovado = (q.collection_status ?? q.status) === "approved";
+  // volta do checkout da assinatura (plano mensal): confere na hora, sem depender do aviso do Mercado Pago
+  const preapproval = q.preapproval_id && /^[a-z0-9]{6,64}$/i.test(q.preapproval_id) ? q.preapproval_id : null;
+  if (preapproval && p.pagamentoStatus !== "aprovado" && mercadoPagoLigado()) {
+    try {
+      const r = await confirmarAssinatura(preapproval);
+      if (r?.id === id) {
+        if (r.primeiraVez) {
+          after(async () => {
+            const base = process.env.SITE_URL?.replace(/\/$/, "") || `https://${marca.dominio}`;
+            await iniciarGeracao(id, base);
+            await notificarPagamento(id, base);
+          });
+        }
+        p = (await obterEstadoPedido(id)) ?? p;
+      }
+    } catch (err) {
+      console.error("[pedido] assinatura", id, err);
+    }
+  }
+
+  const plano = planoDoSite(p.ficha.plano);
+  const voltouAprovado = (q.collection_status ?? q.status) === "approved" || !!preapproval;
   const pago = p.pagamentoStatus === "aprovado";
   const processando = !pago && voltouAprovado;
   const provisorio = p.siteSlug ? `${p.siteSlug}.kriai.online` : null;
@@ -77,15 +102,19 @@ async function Estado({ params, searchParams }: { params: Params; searchParams: 
           <>
             <p>
               {p.pagamentoStatus === "recusado"
-                ? "Você pode tentar de novo com outro cartão ou com Pix."
+                ? plano.recorrente
+                  ? "Você pode tentar de novo com outro cartão."
+                  : "Você pode tentar de novo com outro cartão ou com Pix."
                 : processando
                   ? "O Mercado Pago está confirmando. Esta página se atualiza sozinha."
-                  : `Site de 1 página por R$ ${p.valorCobrado}, com Pix ou cartão em até 3x. Assim que o pagamento for aprovado, começamos.`}
+                  : plano.recorrente
+                    ? `Site de 1 página no plano mensal: ${plano.preco} no cartão, com fidelidade de 12 meses. Assim que a assinatura for aprovada, começamos.`
+                    : `Site de 1 página no plano ${plano.nome.toLowerCase()}: ${plano.preco}, com Pix ou cartão em até 3x. Assim que o pagamento for aprovado, começamos.`}
             </p>
             {!processando && (
               <p>
                 <a className="botao" href={p.mpLink}>
-                  Pagar com Mercado Pago
+                  {plano.recorrente ? `Assinar por ${plano.preco}` : "Pagar com Mercado Pago"}
                 </a>
               </p>
             )}
@@ -94,7 +123,7 @@ async function Estado({ params, searchParams }: { params: Params; searchParams: 
 
         {pago && p.siteStatus !== "publicado" && (
           <p>
-            Ele vai aparecer primeiro em <b>{provisorio}</b>, para você conferir e pedir o ajuste incluído. Avisamos por e-mail
+            Ele vai aparecer primeiro em <b>{provisorio}</b>, para você conferir e pedir os ajustes do seu jeito (cor, imagens, textos). Avisamos por e-mail
             {p.ficha.whatsapp ? " e WhatsApp" : ""} quando ficar pronto. Esta página se atualiza sozinha.
           </p>
         )}

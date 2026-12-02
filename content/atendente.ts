@@ -27,7 +27,7 @@ export const contexto = {
 
   /** Passo a passo depois que o cliente envia o pedido. */
   comoFunciona: [
-    "Só o site de 1 página (landing page, sem outros serviços juntos): o cliente combina o site aqui no chat e já recebe o botão de pagamento do Mercado Pago. Pagou, recebe o e-mail de boas-vindas, o site começa a ser feito na hora e fica no ar num endereço provisório (nome.kriai.online) para ele ver e pedir o ajuste incluído. Depois, um e-mail ensina a apontar o domínio próprio.",
+    "Só o site de 1 página (sem outros serviços juntos): o cliente combina o site e escolhe o plano aqui no chat (mensal R$ 29,90/mês no cartão com fidelidade de 12 meses, anual R$ 297 ou pagamento único R$ 397) e já recebe o botão do Mercado Pago. Pagou ou assinou, recebe o e-mail de boas-vindas, o site começa a ser feito na hora e fica no ar num endereço provisório (nome.kriai.online) para ele ver e pedir os ajustes do jeito dele. Depois, um e-mail ensina a apontar o domínio próprio.",
     "Demais pedidos (outros serviços ou site junto com outros serviços): a equipe revisa e manda a proposta pelo WhatsApp ou e-mail em até 1 dia útil.",
     "Com a proposta aprovada, o cliente paga 50% de entrada e o trabalho começa.",
     "O cliente recebe uma prévia, pede ajustes e só depois recebe a versão final.",
@@ -35,7 +35,7 @@ export const contexto = {
 
   /** Formas de pagamento. */
   pagamento:
-    "Site de 1 página sozinho: pagamento integral na hora, pelo Mercado Pago (Pix ou cartão em até 3x). Demais pedidos: Pix ou cartão em até 3x, 50% na aprovação da proposta e 50% na entrega.",
+    "Site de 1 página sozinho, três planos pelo Mercado Pago: mensal R$ 29,90 por mês (assinatura no cartão, fidelidade de 12 meses), anual R$ 297 (Pix ou cartão em até 3x) ou pagamento único R$ 397 (Pix ou cartão em até 3x). Hospedagem e ajustes inclusos; o domínio .com.br o cliente registra. Demais pedidos: Pix ou cartão em até 3x, 50% na aprovação da proposta e 50% na entrega.",
 
   /** Perguntas que os clientes costumam fazer, com a resposta certa. */
   perguntasFrequentes: [
@@ -47,16 +47,16 @@ export const contexto = {
     {
       pergunta: "Precisa pagar mensalidade?",
       resposta:
-        "Site, logo, vídeo e edição são pagamento único. Só Google e redes é mensal. Hospedagem e domínio têm custo à parte, que explicamos na proposta.",
+        "O site tem três planos: R$ 29,90 por mês (no cartão, fidelidade de 12 meses), R$ 297 por ano ou R$ 397 em pagamento único. Nos três, hospedagem e ajustes estão inclusos; só o domínio .com.br é do cliente, cerca de R$ 40 por ano no Registro.br. Logo, vídeo e edição são pagamento único, e Google e redes é mensal.",
     },
     {
       pergunta: "Vocês usam IA? Fica com cara de robô?",
       resposta:
-        "Usamos IA de ponta a ponta para ganhar velocidade e baixar o preço: a landing page é criada e publicada automaticamente, seguindo o que você combinou com a Kria, com identidade própria para o seu negócio. A equipe acompanha cada entrega e você tem 1 rodada de ajustes incluída.",
+        "Usamos IA de ponta a ponta para ganhar velocidade e baixar o preço: o site é criado e publicado automaticamente, seguindo o que você combinou com a Kria, com identidade própria para o seu negócio. A equipe acompanha cada entrega e a gente ajusta do seu jeito: cor, imagens, textos.",
     },
     {
       pergunta: "E se eu não gostar?",
-      resposta: "Cada serviço inclui 1 rodada de ajustes antes da entrega final. Ajustes extras entram no orçamento.",
+      resposta: "No site, a gente ajusta do seu jeito: cor, imagens, textos. Nos outros serviços, 1 rodada de ajustes vem incluída antes da entrega final, e ajustes extras entram no orçamento.",
     },
   ],
 

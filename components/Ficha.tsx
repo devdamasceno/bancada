@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ficha as t, formatarReais, servicos } from "@/content/site";
+import { ficha as t, formatarReais, planoDoSite, servicos } from "@/content/site";
 import { CAMPOS_EXTRAS, CAMPOS_PROGRESSO, CAMPOS_TEXTO, camposPreenchidos, prontaParaEnviar, type Ficha as TFicha } from "@/lib/ficha";
 
 type Props = {
@@ -44,7 +44,15 @@ export function Ficha(p: Props) {
   }, [p.ficha]);
 
   const nomes = servicos.filter((s) => p.ficha.servicos.includes(s.id)).map((s) => s.nome);
-  const valorDe = (c: string) => (c === "servicos" ? nomes.join(", ") : p.ficha[c as keyof TFicha]) as string | undefined;
+  const plano = p.ficha.plano ? planoDoSite(p.ficha.plano) : null;
+  const soSite = p.ficha.servicos.length === 1 && p.ficha.servicos[0] === "site";
+  const valorDe = (c: string) =>
+    (c === "servicos" ? nomes.join(", ") : c === "plano" ? (plano ? `${plano.nome} · ${plano.preco}` : undefined) : p.ficha[c as keyof TFicha]) as
+      | string
+      | undefined;
+  // site sozinho com plano escolhido: mostra o valor do plano; senão, a soma dos preços de entrada
+  const recorrente = !!(soSite && plano?.recorrente);
+  const valorMostrado = soSite && plano ? plano.valor : p.valor;
   const campos = [...CAMPOS_PROGRESSO, ...CAMPOS_EXTRAS] as const;
   const pronta = prontaParaEnviar(p.ficha);
 
@@ -87,8 +95,11 @@ export function Ficha(p: Props) {
       </dl>
 
       <div className="estimativa">
-        <span className="rotulo">{t.aPartirDe}</span>
-        <b>{p.valor ? formatarReais(p.valor) : "—"}</b>
+        <span className="rotulo">{soSite && plano ? `Plano ${plano.nome.toLowerCase()}` : t.aPartirDe}</span>
+        <b>
+          {valorMostrado ? formatarReais(valorMostrado) : "—"}
+          {valorMostrado && (recorrente || (!plano && soSite)) ? "/mês" : ""}
+        </b>
       </div>
 
       {p.numeroPedido ? (
@@ -98,10 +109,10 @@ export function Ficha(p: Props) {
             <>
               <p>{t.sucessoPagar(p.numeroPedido)}</p>
               <a className="fechar" href={p.pagamento.link}>
-                {t.pagar(p.valor ? formatarReais(p.valor) : "")}
+                {t.pagar(valorMostrado ? formatarReais(valorMostrado) : "", recorrente)}
               </a>
               <small className="ficha-dica">
-                {t.pagarDica} <a href={p.pagamento.acompanhar}>{t.acompanhar}</a>
+                {recorrente ? t.assinarDica : t.pagarDica} <a href={p.pagamento.acompanhar}>{t.acompanhar}</a>
               </small>
             </>
           ) : (
