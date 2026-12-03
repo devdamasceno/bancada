@@ -6,10 +6,9 @@ export const landing = {
   titulo: "Quando o cliente procurar, ele vai",
   tituloMarca: "achar você.",
   selo: "Site no ar no mesmo dia",
-  subtitulo:
-    "Site com botão de WhatsApp para pequenos negócios de todo o Brasil. Você conversa com a Kria, vê o preço na tela e",
-  subtituloDestaque: "o site fica pronto hoje",
-  subtituloFim: ", com o seu nome, as suas fotos e os seus serviços.",
+  subtitulo: "Site com botão de WhatsApp, as suas fotos e os seus serviços.",
+  subtituloDestaque: "Pronto hoje.",
+  subtituloFim: "",
   heroPreco: { rotulo: "Site completo por", valor: "12x de R$ 37,90", detalhe: "R$ 347,90 no Pix", extra: "hospedagem inclusa" },
   heroPassos: [
     { titulo: "Conte o seu negócio", texto: "pra Kria, no chat" },
