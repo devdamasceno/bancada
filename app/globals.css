@@ -2506,3 +2506,24 @@ a.fechar.fechar-cartao:hover { background: var(--fita); color: var(--tinta-fita,
 .hero-novo .titulo-hero mark { background: var(--amarelo); color: var(--tinta); }
 .hero-novo .k-grande .k-y { color: var(--amarelo); opacity: 1; }
 .hero.hero-novo .hv-gcard { box-shadow: 8px 8px 0 var(--amarelo); }
+
+/* celular da seção principal: cartões menores e o link do modelo abaixo da peça, sem cobrir nada */
+.hv { margin-bottom: 64px; }
+.hv-rotulo { left: 50%; bottom: -56px; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; min-height: 44px; box-sizing: border-box; background: #fff; border: var(--borda); font-size: 0.82rem; font-weight: 700; color: var(--tinta); white-space: nowrap; }
+.hv-rotulo span { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #fff; background: var(--magenta); padding: 3px 6px; }
+.hv-rotulo:hover { background: var(--tinta); color: #fff; }
+@media (max-width: 600px) {
+  .hv { aspect-ratio: 1 / 1.2; max-width: 380px; }
+  .hv-k { font-size: 300px; top: 0; right: -6%; }
+  .hv-celular { left: 2%; top: 2%; width: 56%; border-width: 6px; border-radius: 24px; }
+  .hv-zap { top: 14%; right: 0; width: 46%; padding: 9px 10px; box-shadow: 5px 5px 0 var(--ciano); }
+  .hv-zap span { font-size: 0.62rem; }
+  .hv-zap p { font-size: 0.72rem; margin-top: 4px; }
+  .hero .hv-gcard, .hv-gcard { right: 0; bottom: 4%; width: 48%; padding: 9px 10px 8px; }
+  .hero.hero-novo .hv-gcard { box-shadow: 5px 5px 0 var(--amarelo); }
+  .hv-gcard b { font-size: 0.8rem; }
+  .hv-gcard span { font-size: 0.68rem; margin: 1px 0 6px; }
+  .hv-gcard .gcard-botoes { gap: 4px; }
+  .hv-gcard .gcard-botoes i { font-size: 0.62rem; padding: 2px 7px; border-width: 1px; }
+  .hv-rotulo { bottom: -58px; font-size: 0.78rem; }
+}
