@@ -2554,3 +2554,17 @@ a.fechar.fechar-cartao:hover { background: var(--fita); color: var(--tinta-fita,
   .menu-topo { display: block; }
   .topo .topo-whats { display: none; }
 }
+/* botão flutuante: escolha entre a Kria (IA) e o WhatsApp */
+button.atendente-flutuante { font: inherit; cursor: pointer; }
+.atendente-opcoes { position: fixed; z-index: 31; right: max(1rem, env(safe-area-inset-right, 0px)); bottom: calc(max(1rem, env(safe-area-inset-bottom, 0px)) + 4.4rem); width: min(320px, calc(100vw - 2rem)); padding: 14px; background: #fff; border: var(--borda); box-shadow: 6px 6px 0 var(--magenta); display: grid; gap: 8px; }
+.atendente-opcoes p { margin: 0 0 2px; font: 900 1.15rem/1.1 var(--f-titulo); text-transform: uppercase; }
+.atendente-opcao { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 10px; align-items: center; padding: 10px; border: 1px solid var(--risco); color: var(--tinta); text-decoration: none; font-size: 0.82rem; line-height: 1.35; color: var(--cinza); transition: border-color 0.15s, background-color 0.15s; }
+.atendente-opcao b { display: block; color: var(--tinta); font-size: 0.95rem; }
+.atendente-opcao:hover { border-color: var(--tinta); background: var(--chapa); }
+.atendente-opcao-icone { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 999px; color: #fff; }
+.atendente-opcao-icone.ia { background: var(--magenta); }
+.atendente-opcao-icone.zap { background: #128c4a; }
+@media (prefers-reduced-motion: no-preference) {
+  .atendente-opcoes { animation: atendente-abre 0.18s ease-out both; transform-origin: bottom right; }
+  @keyframes atendente-abre { from { opacity: 0; transform: translateY(8px) scale(0.98); } }
+}
