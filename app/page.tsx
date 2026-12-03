@@ -292,7 +292,6 @@ export default function Home() {
       <Topo />
       <main id="conteudo">
         <Hero />
-        <Divisor />
         <Precos />
         <Campanhas />
         <Modelos />
