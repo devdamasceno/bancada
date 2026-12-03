@@ -62,7 +62,7 @@ export function Topo({
           {children}
           {!simples && !semCta && (
             <a
-              className="btn btn-pequeno btn-whats"
+              className="btn btn-pequeno btn-claro"
               href={whatsappDoEstudio(landing.whatsappMensagem) ?? "/conversa"}
               target="_blank"
               rel="noopener"

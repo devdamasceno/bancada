@@ -2527,3 +2527,10 @@ a.fechar.fechar-cartao:hover { background: var(--fita); color: var(--tinta-fita,
   .hv-gcard .gcard-botoes i { font-size: 0.62rem; padding: 2px 7px; border-width: 1px; }
   .hv-rotulo { bottom: -58px; font-size: 0.78rem; }
 }
+/* cabeçalho: logo de um lado, botão do WhatsApp do outro, botão claro */
+.topo .topo-linha { justify-content: space-between; }
+.topo .topo-acoes { margin-left: auto; }
+.btn.btn-claro { background: var(--papel); color: var(--tinta); border: var(--borda); gap: 8px; }
+.btn.btn-claro svg { margin: 0; color: #128c4a; }
+.btn.btn-claro:hover { background: var(--tinta); color: #fff; }
+.btn.btn-claro:hover svg { color: #fff; }
