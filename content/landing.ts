@@ -5,13 +5,21 @@
 export const landing = {
   titulo: "Quando o cliente procurar, ele vai",
   tituloMarca: "achar você.",
+  selo: "Site no ar no mesmo dia",
   subtitulo:
-    "Site com botão de WhatsApp, Perfil no Google e vídeos curtos para pequenos negócios de todo o Brasil.",
-  subtituloDestaque: "Você vê o preço na tela e seu site fica no ar no mesmo dia.",
+    "Site com botão de WhatsApp para pequenos negócios de todo o Brasil. Você conversa com a Kria, vê o preço na tela e",
+  subtituloDestaque: "o site fica pronto hoje",
+  subtituloFim: ", com o seu nome, as suas fotos e os seus serviços.",
+  heroPreco: { rotulo: "Site completo por", valor: "12x de R$ 37,90", detalhe: "R$ 347,90 no Pix", extra: "hospedagem inclusa" },
+  heroPassos: [
+    { titulo: "Conte o seu negócio", texto: "pra Kria, no chat" },
+    { titulo: "Pague no Pix ou 12x", texto: "pelo Mercado Pago" },
+    { titulo: "Site no ar hoje", texto: "e a gente ajusta do seu jeito" },
+  ],
   // botão da seção final ("Fechamento"); o do topo é botaoHero
   botao: "Montar meu plano grátis",
   botaoHero: "Montar meu site",
-  botaoSecundario: "Ver modelos",
+  botaoSecundario: "Ver modelos prontos",
   nota: "Site a partir de 12x de R$ 37,90 · ou R$ 347,90 no Pix",
   siga: {
     titulo: "Siga a Kriai",
@@ -229,3 +237,13 @@ export const depoimentos = [
       "Gravei com o celular seguindo o roteiro que mandaram. O vídeo voltou editado, com legenda, e virou o post com mais agendamentos do mês.",
   },
 ] as const;
+
+/** Prints dos modelos que aparecem no celular da seção principal (um sorteado por visita). Em public/modelos/prints. */
+export const modelosHero = [
+  { nome: "Barbearia Esquina", tipo: "barbearia", dominio: "barbearia.kriai.online", link: "https://barbearia.kriai.online", print: "/modelos/prints/print-barbearia.jpg", mensagem: "Oi! Vi o site de vocês. Tem horário hoje à tarde?" },
+  { nome: "Glacê Ateliê de Bolos", tipo: "confeitaria", dominio: "bolos.kriai.online", link: "https://bolos.kriai.online", print: "/modelos/prints/print-bolos.jpg", mensagem: "Oi! Montei meu bolo no site. Dá para sábado?" },
+  { nome: "Lívia Prado Fisioterapia", tipo: "fisioterapia", dominio: "fisio.kriai.online", link: "https://fisio.kriai.online", print: "/modelos/prints/print-fisio.jpg", mensagem: "Oi! Vi o site. Tem horário para avaliação essa semana?" },
+  { nome: "Forno da Vila", tipo: "pizzaria", dominio: "pizzaria.kriai.online", link: "https://pizzaria.kriai.online", print: "/modelos/prints/print-pizzaria.jpg", mensagem: "Oi! Montei minha pizza no site, meio calabresa, meio frango." },
+  { nome: "Marina Duarte Imóveis", tipo: "corretora de imóveis", dominio: "corretor.kriai.online", link: "https://corretor.kriai.online", print: "/modelos/prints/print-corretor.jpg", mensagem: "Oi! Vi o apartamento no site. Posso marcar uma visita?" },
+  { nome: "Rafa Duarte Personal", tipo: "personal trainer", dominio: "personal.kriai.online", link: "https://personal.kriai.online", print: "/modelos/prints/print-personal.jpg", mensagem: "Oi! Vi os planos no site. Quero agendar a avaliação." },
+];

@@ -2445,3 +2445,64 @@ a.fechar.fechar-cartao:hover { background: var(--fita); color: var(--tinta-fita,
 .bom-saber-icone { width: 36px; height: 36px; display: grid; place-items: center; background: var(--papel); border: var(--borda); color: var(--fita); }
 .bom-saber li:nth-child(2) .bom-saber-icone { color: var(--ciano); }
 .bom-saber li:nth-child(3) .bom-saber-icone { color: var(--tinta); }
+
+/* ---------- seção principal (nova): oferta, passos e celular com os modelos ---------- */
+.hero-novo { grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); }
+.hero-novo .hero-texto { display: flex; flex-direction: column; gap: 22px; }
+.hero-novo .titulo-hero { margin: 0; }
+.hero-novo .titulo-hero mark { background: var(--amarelo); color: var(--tinta); padding: 0 0.08em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.hero-novo .hero-sub { margin: 0; color: #3d3d3d; }
+.hero-novo .hero-sub strong { color: var(--tinta); font-weight: 700; }
+.hero-novo .hero-selo { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border: var(--borda); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; background: var(--papel); color: var(--tinta); }
+.hero-novo .hero-selo i { background: var(--ciano); }
+.hero-oferta { display: flex; flex-wrap: wrap; align-items: stretch; gap: 12px; }
+.hero-preco { display: flex; flex-direction: column; justify-content: center; gap: 2px; padding: 12px 18px; border: var(--borda); background: var(--papel); box-shadow: 6px 6px 0 var(--amarelo); }
+.hero-preco-rotulo { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--cinza); }
+.hero-preco b { font: 900 2.1rem/1 var(--f-titulo); }
+.hero-preco span:last-child { font-size: 0.875rem; color: #3d3d3d; }
+.hero-preco strong { color: var(--tinta); }
+.hero-botoes { display: flex; flex-direction: column; justify-content: center; gap: 10px; }
+.btn-grande { min-height: 54px; padding: 0 26px; font-size: 1.06rem; gap: 10px; }
+.btn-grande svg { margin: 0; }
+.btn-contorno { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 20px; border: var(--borda); border-radius: 2px; color: var(--tinta); text-decoration: none; font-weight: 700; font-size: 0.94rem; transition: background-color 0.15s, color 0.15s; }
+.btn-contorno:hover { background: var(--tinta); color: #fff; }
+.hero-passos { list-style: none; margin: 6px 0 0; padding: 18px 0 0; border-top: var(--borda); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.hero-passos li { display: flex; gap: 10px; align-items: flex-start; font-size: 0.875rem; line-height: 1.4; }
+.hero-passos b { display: block; }
+.hero-passo-n { flex: none; width: 30px; height: 30px; display: grid; place-items: center; font: 900 1.1rem/1 var(--f-titulo); color: #fff; }
+.hero-passo-n.n1 { background: var(--ciano); }
+.hero-passo-n.n2 { background: var(--magenta); }
+.hero-passo-n.n3 { background: var(--amarelo); color: var(--tinta); }
+
+.hv { position: relative; width: 100%; max-width: 520px; aspect-ratio: 1 / 1.06; justify-self: center; }
+.hv-k { top: -2%; right: -4%; width: 90%; font-size: clamp(300px, 36vw, 520px); }
+.hv-celular { position: absolute; left: 14%; top: 4%; width: 52%; aspect-ratio: 9 / 18.5; display: flex; flex-direction: column; border: 8px solid var(--tinta); border-radius: 30px; background: #fff; overflow: hidden; box-shadow: 0 30px 60px -28px rgb(0 0 0 / 0.55); }
+.hv-notch { display: flex; justify-content: center; padding: 6px 0 4px; background: var(--tinta); }
+.hv-notch span { width: 34%; height: 5px; border-radius: 9px; background: #3a3a3a; }
+.hv-url { display: flex; align-items: center; gap: 5px; padding: 6px 10px; font-size: 9px; color: var(--cinza); border-bottom: 1px solid #e6e6e6; white-space: nowrap; overflow: hidden; }
+.hv-celular img { display: block; width: 100%; flex: 1; min-height: 0; object-fit: cover; object-position: top center; }
+.hv-zap { position: absolute; right: 0; top: 30%; width: 46%; padding: 12px 14px; background: #fff; border: var(--borda); box-shadow: 8px 8px 0 var(--ciano); }
+.hv-zap span { display: flex; align-items: center; gap: 6px; font-size: 0.7rem; font-weight: 700; color: #0f7a3f; }
+.hv-zap p { margin: 6px 0 0; font-size: 0.82rem; line-height: 1.4; }
+.hv-gcard { right: 6%; bottom: 3%; width: 50%; }
+.hv-rotulo { position: absolute; left: 0; bottom: 18%; padding: 4px 8px; background: #fff; border: 1px solid var(--risco); font-size: 0.72rem; color: var(--cinza); text-decoration: none; }
+.hv-rotulo:hover { color: var(--tinta); border-color: var(--tinta); }
+.hv .hv-celular img, .hv .hv-zap, .hv .hv-gcard { transition: opacity 0.4s ease; }
+.hv:not(.hv-pronto) .hv-celular img, .hv:not(.hv-pronto) .hv-zap, .hv:not(.hv-pronto) .hv-gcard { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .hv-pronto .hv-zap { animation: hv-chega 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) 0.5s both; }
+  @keyframes hv-chega { from { opacity: 0; transform: translateY(12px); } }
+}
+@media (max-width: 900px) {
+  .hero-novo { grid-template-columns: minmax(0, 1fr); }
+  .hero-passos { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 420px) {
+  .hero-oferta, .hero-botoes, .hero-preco { width: 100%; }
+  .hv-zap p { font-size: 0.75rem; }
+}
+/* a seção nova é a aprovada no protótipo: fundo branco, "achar você." em amarelo e as três cores do K */
+.hero.hero-novo { background: var(--papel); background-image: none; }
+.hero-novo .titulo-hero mark { background: var(--amarelo); color: var(--tinta); }
+.hero-novo .k-grande .k-y { color: var(--amarelo); opacity: 1; }
+.hero.hero-novo .hv-gcard { box-shadow: 8px 8px 0 var(--amarelo); }

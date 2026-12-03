@@ -5,6 +5,7 @@ import { seo } from "@/content/seo";
 import { formasSite, formatarReais, marca, servicos } from "@/content/site";
 import { Campanhas, Fechamento } from "@/components/Campanhas";
 import { BarraDeCores, MarcasDeCorte } from "@/components/Grafica";
+import { HeroModelo } from "@/components/HeroModelo";
 import { Modelos } from "@/components/Modelos";
 import { Topo } from "@/components/Marca";
 import { Rodape } from "@/components/Rodape";
@@ -85,66 +86,55 @@ const whatsapp = `https://wa.me/55${marca.whatsapp.replace(/\D/g, "")}?text=${en
 function Hero() {
   return (
     <section className="largura" aria-labelledby="titulo">
-      <div className="hero">
-        <RoboFundo className="hero-robo" />
+      <div className="hero hero-novo">
         <MarcasDeCorte />
         <div className="hero-texto">
+          <span className="hero-selo">
+            <i aria-hidden="true" />
+            {t.selo}
+          </span>
           <h1 id="titulo" className="titulo-hero">
             {t.titulo} <mark>{t.tituloMarca}</mark>
           </h1>
           <p className="hero-sub">
             {t.subtitulo} <strong>{t.subtituloDestaque}</strong>
+            {t.subtituloFim}
           </p>
-          <div className="acoes">
-            <Link className="btn" href="/conversa">
-              {t.botaoHero}
-            </Link>
-            <Link className="link" href="/portfolio">
-              {t.botaoSecundario}
-            </Link>
-          </div>
-          <p className="nota">{t.nota}</p>
-          <p className="hero-siga">
-            <a href={instagram} target="_blank" rel="noopener noreferrer">
-              <InstagramIcone /> {t.siga.curto} <b>@{marca.instagram}</b>
-            </a>
-            <a href={whatsapp} target="_blank" rel="noopener noreferrer">
-              <WhatsAppIcone /> {marca.whatsapp}
-            </a>
-          </p>
-        </div>
-
-        <div
-          className="pecas"
-          role="img"
-          aria-label="Peças de campanha demonstrativas: um story de confeitaria e o Perfil no Google de uma barbearia, sobre a letra K impressa em ciano, magenta e amarelo"
-        >
-          <div className="k-grande" aria-hidden="true">
-            <span className="k-c">K</span>
-            <span className="k-m">K</span>
-            <span className="k-y">K</span>
-          </div>
-          <span className="pecas-rotulo">{t.pecasRotulo}</span>
-          <div className="story">
-            <div className="story-barras">
-              <i />
-              <i />
-              <i />
+          <div className="hero-oferta">
+            <div className="hero-preco">
+              <span className="hero-preco-rotulo">{t.heroPreco.rotulo}</span>
+              <b>{t.heroPreco.valor}</b>
+              <span>
+                ou <strong>{t.heroPreco.detalhe}</strong> · {t.heroPreco.extra}
+              </span>
             </div>
-            <small>Confeitaria do bairro</small>
-            <strong>Bolo de pote saindo agora</strong>
-            <span className="story-botao">Pedir no WhatsApp</span>
-          </div>
-          <div className="gcard">
-            <b>Barbearia do bairro</b>
-            <span>Barbearia, aberta até 20h</span>
-            <div className="gcard-botoes">
-              <i>WhatsApp</i>
-              <i>Rota</i>
-              <i>Site</i>
+            <div className="hero-botoes">
+              <Link className="btn btn-grande" href="/conversa">
+                {t.botaoHero}
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </Link>
+              <Link className="btn-contorno" href="/portfolio">
+                {t.botaoSecundario}
+              </Link>
             </div>
           </div>
+          <ol className="hero-passos">
+            {t.heroPassos.map((p, i) => (
+              <li key={p.titulo}>
+                <span className={`hero-passo-n n${i + 1}`} aria-hidden="true">
+                  {i + 1}
+                </span>
+                <span>
+                  <b>{p.titulo}</b>
+                  {p.texto}
+                </span>
+              </li>
+            ))}
+          </ol>
         </div>
+        <HeroModelo />
       </div>
       <BarraDeCores />
     </section>
