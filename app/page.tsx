@@ -4,7 +4,7 @@ import { landing as t } from "@/content/landing";
 import { seo } from "@/content/seo";
 import { formasSite, formatarReais, marca, servicos } from "@/content/site";
 import { Campanhas, Fechamento } from "@/components/Campanhas";
-import { BarraDeCores, MarcasDeCorte } from "@/components/Grafica";
+import { BarraDeCores, Divisor, MarcasDeCorte } from "@/components/Grafica";
 import { HeroModelo } from "@/components/HeroModelo";
 import { Modelos } from "@/components/Modelos";
 import { Topo } from "@/components/Marca";
@@ -294,11 +294,15 @@ export default function Home() {
       <Topo />
       <main id="conteudo">
         <Hero />
+        <Divisor />
         <Precos />
         <Campanhas />
         <Modelos />
+        <Divisor />
         <ComoFunciona duvidas={duvidas} />
+        <Divisor />
         <Siga />
+        <Divisor />
         <Fechamento />
       </main>
       <Rodape />

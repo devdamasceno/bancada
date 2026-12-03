@@ -2568,3 +2568,34 @@ button.atendente-flutuante { font: inherit; cursor: pointer; }
   .atendente-opcoes { animation: atendente-abre 0.18s ease-out both; transform-origin: bottom right; }
   @keyframes atendente-abre { from { opacity: 0; transform: translateY(8px) scale(0.98); } }
 }
+
+/* ---------- divisores entre seções: marca de registro em ciano, magenta e amarelo ---------- */
+.divisor { display: flex; align-items: center; gap: 16px; margin-block: 8px; color: var(--tinta); }
+.divisor-linha { flex: 1; height: 1.5px; background: currentColor; opacity: 0.18; }
+.divisor-mira { position: relative; width: 40px; height: 40px; flex: none; }
+.divisor-mira svg { position: relative; z-index: 1; display: block; }
+.divisor-mira i { position: absolute; top: 9px; left: 9px; width: 22px; height: 22px; border-radius: 50%; mix-blend-mode: multiply; opacity: 0.85; }
+.divisor-mira i.c { background: var(--ciano); transform: translate(-3px, 1px); }
+.divisor-mira i.m { background: #ff2e98; transform: translate(3px, -1px); }
+.divisor-mira i.y { background: var(--amarelo); transform: translate(1px, 3px); }
+.divisor-escuro { color: #fff; }
+.divisor-escuro .divisor-mira i { mix-blend-mode: screen; }
+
+/* ---------- movimento: entrada ao rolar e destaque da seção de chegada ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .mov-on .mov { opacity: 0; transform: translateY(26px); transition: opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); transition-delay: var(--mov-d, 0ms); }
+  .mov-on .mov.mov-vis { opacity: 1; transform: none; }
+  .mov-on .divisor.mov .divisor-linha { transform: scaleX(0); transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.15s; }
+  .mov-on .divisor.mov .divisor-linha:first-child { transform-origin: right; }
+  .mov-on .divisor.mov .divisor-linha:last-child { transform-origin: left; }
+  .mov-on .divisor.mov-vis .divisor-linha { transform: none; }
+  .mov-on .divisor.mov .divisor-mira i { transform: translate(0, 0); transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.3s; }
+  .mov-on .divisor.mov-vis .divisor-mira i.c { transform: translate(-3px, 1px); }
+  .mov-on .divisor.mov-vis .divisor-mira i.m { transform: translate(3px, -1px); }
+  .mov-on .divisor.mov-vis .divisor-mira i.y { transform: translate(1px, 3px); }
+  .mov-chegou { animation: mov-chegou 1.3s ease-out; }
+  @keyframes mov-chegou { 0% { box-shadow: inset 0 0 0 0 rgb(255 225 0 / 0); } 25% { box-shadow: inset 0 6px 0 0 var(--amarelo); } 100% { box-shadow: inset 0 0 0 0 rgb(255 225 0 / 0); } }
+  .btn, .btn-contorno, .preco, .atendente-flutuante { transition: transform 0.15s ease, background-color 0.15s, color 0.15s, box-shadow 0.15s; }
+  .btn:active, .btn-contorno:active { transform: scale(0.97); }
+  .preco:hover { transform: translateY(-3px); box-shadow: 6px 6px 0 var(--ciano); }
+}

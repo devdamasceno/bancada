@@ -45,3 +45,22 @@ export function CabecaSecao({
     </div>
   );
 }
+
+/** Divisor entre seções: marca de registro de gráfica (mira) com as três cores da marca. */
+export function Divisor({ escuro = false }: { escuro?: boolean }) {
+  return (
+    <div className={escuro ? "divisor divisor-escuro largura" : "divisor largura"} aria-hidden="true">
+      <span className="divisor-linha" />
+      <span className="divisor-mira">
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+          <circle cx="20" cy="20" r="11" stroke="currentColor" strokeWidth="1.5" />
+          <path d="M20 2v36M2 20h36" stroke="currentColor" strokeWidth="1.5" />
+        </svg>
+        <i className="c" />
+        <i className="m" />
+        <i className="y" />
+      </span>
+      <span className="divisor-linha" />
+    </div>
+  );
+}

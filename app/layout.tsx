@@ -4,6 +4,7 @@ import { Big_Shoulders, Figtree } from "next/font/google";
 import { seo } from "@/content/seo";
 import { marca } from "@/content/site";
 import { AtendenteFlutuante } from "@/components/AtendenteFlutuante";
+import { Movimento } from "@/components/Movimento";
 import { Consentimento } from "@/components/Consentimento";
 import "./globals.css";
 
@@ -61,6 +62,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="pt-BR"
       className={`${titulo.variable} ${texto.variable}`}
       suppressHydrationWarning
+      data-scroll-behavior="smooth"
     >
       <body>
         <a href="#conteudo" className="pular">
@@ -70,6 +72,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {/* usePathname suspende em rotas com parâmetro dinâmico (cacheComponents); o Suspense mantém o resto pré-renderizado */}
         <Suspense fallback={null}>
           <AtendenteFlutuante />
+          <Movimento />
         </Suspense>
         <Consentimento />
       </body>
