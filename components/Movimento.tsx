@@ -54,7 +54,7 @@ export function Movimento() {
       return true;
     };
     const clique = (e: MouseEvent) => {
-      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       const a = (e.target as Element | null)?.closest?.("a[href]") as HTMLAnchorElement | null;
       if (!a || a.target === "_blank") return;
       const url = new URL(a.href, location.href);
@@ -64,12 +64,12 @@ export function Movimento() {
         history.pushState(null, "", url.hash);
       }
     };
-    document.addEventListener("click", clique);
+    document.addEventListener("click", clique, true);
     // chegou de outra página já com #secao
     if (location.hash) window.setTimeout(() => destino(location.hash), 120);
 
     return () => {
-      document.removeEventListener("click", clique);
+      document.removeEventListener("click", clique, true);
       io?.disconnect();
     };
   }, [rota]);
