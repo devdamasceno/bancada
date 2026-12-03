@@ -29,6 +29,7 @@ export const landing = {
     curto: "Siga a gente no Instagram",
   },
   pecasRotulo: "Peças demonstrativas",
+  whatsappHero: "Olá, Kriai! Vim pelo site e quero montar o meu site.",
   whatsappMensagem: "Olá, Kriai! Vim pelo site e quero conversar sobre a divulgação do meu negócio.",
 
   nav: [
