@@ -2534,3 +2534,16 @@ a.fechar.fechar-cartao:hover { background: var(--fita); color: var(--tinta-fita,
 .btn.btn-claro svg { margin: 0; color: #128c4a; }
 .btn.btn-claro:hover { background: var(--tinta); color: #fff; }
 .btn.btn-claro:hover svg { color: #fff; }
+/* menu hambúrguer (celular): links do site e o contato no WhatsApp */
+.menu-topo { display: none; }
+.menu-botao { width: 48px; height: 48px; display: grid; place-items: center; background: var(--papel); color: var(--tinta); border: var(--borda); border-radius: 2px; cursor: pointer; }
+.menu-botao[aria-expanded="true"] { background: var(--tinta); color: #fff; }
+.menu-painel { position: absolute; left: 0; right: 0; top: 100%; z-index: 60; padding: 8px var(--lateral-d) 20px var(--lateral); background: var(--papel); border-bottom: var(--borda); box-shadow: 0 18px 30px -20px rgb(0 0 0 / 0.35); }
+.menu-painel ul { list-style: none; margin: 0; padding: 0; }
+.menu-painel li a { display: flex; align-items: center; min-height: 52px; border-bottom: 1px solid var(--risco); color: var(--tinta); text-decoration: none; font: 900 1.6rem/1 var(--f-titulo); text-transform: uppercase; }
+.menu-painel li a:hover { color: var(--magenta); }
+.menu-whats { width: 100%; margin-top: 16px; min-height: 52px; }
+@media (max-width: 900px) {
+  .menu-topo { display: block; }
+  .topo .topo-whats { display: none; }
+}

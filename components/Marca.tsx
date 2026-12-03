@@ -3,6 +3,7 @@ import { landing } from "@/content/landing";
 import { marca } from "@/content/site";
 import { whatsappDoEstudio } from "@/lib/whatsapp";
 import { WhatsAppIcone } from "@/components/Robo";
+import { MenuTopo } from "@/components/MenuTopo";
 
 /** Símbolo da marca: o K impresso em ciano, magenta e amarelo, levemente fora de registro. */
 export function SimboloK({ claro = false }: { claro?: boolean }) {
@@ -60,9 +61,12 @@ export function Topo({
         )}
         <div className="topo-acoes">
           {children}
+          {!simples && (
+            <MenuTopo itens={landing.nav} whatsapp={whatsappDoEstudio(landing.whatsappMensagem)} rotuloWhatsapp="Falar no WhatsApp" />
+          )}
           {!simples && !semCta && (
             <a
-              className="btn btn-pequeno btn-claro"
+              className="btn btn-pequeno btn-claro topo-whats"
               href={whatsappDoEstudio(landing.whatsappMensagem) ?? "/conversa"}
               target="_blank"
               rel="noopener"
