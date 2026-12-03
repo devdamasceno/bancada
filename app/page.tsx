@@ -191,11 +191,42 @@ function Precos() {
               </li>
             ))}
           </ul>
-          <p className="nota">{t.precos.rodape}</p>
+          <div className="bom-saber">
+            <p className="bom-saber-titulo">{t.precos.rodapeTitulo}</p>
+            <ul>
+              {t.precos.rodape.map((r) => (
+                <li key={r.titulo}>
+                  <span className="bom-saber-icone" aria-hidden="true">
+                    <IconeBomSaber nome={r.icone} />
+                  </span>
+                  <span>
+                    <b>{r.titulo}</b>
+                    {r.texto}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
     </section>
   );
+}
+
+function IconeBomSaber({ nome }: { nome: string }) {
+  const p = { width: 20, height: 20, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
+  switch (nome) {
+    case "pix":
+      return (<svg {...p}><path d="M12 3 21 12 12 21 3 12z" /><path d="M8.5 12h7M12 8.5v7" /></svg>);
+    case "cartao":
+      return (<svg {...p}><rect x="2.5" y="5" width="19" height="14" rx="2" /><path d="M2.5 10h19M6.5 15h4" /></svg>);
+    case "ajuste":
+      return (<svg {...p}><path d="M4 7h10M18 7h2M4 17h4M12 17h8" /><circle cx="16" cy="7" r="2" /><circle cx="10" cy="17" r="2" /></svg>);
+    case "foguete":
+      return (<svg {...p}><path d="M5 19c1-3 3-5 6-6M14 4c3 0 6 3 6 6l-6 6-6-6 6-6z" /><circle cx="15" cy="9" r="1.5" /></svg>);
+    default:
+      return (<svg {...p}><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18" /></svg>);
+  }
 }
 
 function ComoFunciona({ duvidas }: { duvidas: { pergunta: string; resposta: string }[] }) {

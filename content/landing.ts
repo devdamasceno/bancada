@@ -35,8 +35,14 @@ export const landing = {
     titulo: "Tabela de preços",
     texto:
       "Preço de entrada de cada serviço. Dá para começar por um e somar os outros depois. Projeto personalizado recebe orçamento sem compromisso.",
-    rodape:
-      "Site anual por R$ 347,90 no Pix ou 12x de R$ 37,90 no cartão (total R$ 454,80), ou pagamento único por R$ 597 no Pix ou 12x de R$ 64,90 (total R$ 778,80). No cartão, os juros do parcelamento já estão no valor da parcela. Hospedagem e ajustes inclusos, e o site já sai no ar em seunegocio.kriai.online. O domínio próprio (.com.br) fica no seu nome no Registro.br, cerca de R$ 40 por ano.",
+    rodapeTitulo: "Bom saber sobre o site",
+    rodape: [
+      { icone: "pix", titulo: "Pix ou 12x", texto: "Anual: R$ 347,90 no Pix ou 12x de R$ 37,90 (total R$ 454,80). Único: R$ 597 no Pix ou 12x de R$ 64,90 (total R$ 778,80)." },
+      { icone: "cartao", titulo: "Juros já na parcela", texto: "No cartão, os juros do parcelamento já estão no valor da parcela. Sem surpresa no checkout." },
+      { icone: "ajuste", titulo: "Hospedagem e ajustes", texto: "Inclusos no plano: a gente ajusta do seu jeito, cor, imagens e textos." },
+      { icone: "foguete", titulo: "No ar no mesmo dia", texto: "O site já sai publicado em seunegocio.kriai.online." },
+      { icone: "dominio", titulo: "Domínio no seu nome", texto: "O .com.br fica no seu CPF ou CNPJ no Registro.br, cerca de R$ 40 por ano." },
+    ],
   },
 
   campanhas: {
