@@ -16,7 +16,7 @@ export type Ficha = {
   dominio?: string;
   /** Onde o domínio está ou vai ser registrado (Registro.br, Hostinger, GoDaddy...). Define o guia de DNS. */
   registrador?: string;
-  /** Plano escolhido para o site: mensal (assinatura), anual ou pagamento único. */
+  /** Plano escolhido para o site: anual (Pix ou 12x no cartão, renova todo ano) ou pagamento único. */
   plano?: PlanoId;
   /** Estrutura, layout e estilo combinados com o cliente: é o que o gerador do site segue. */
   briefing?: string;
@@ -115,7 +115,7 @@ export function faltaParaFechar(f: Ficha): string[] {
   if (!f.nome) falta.push("nome");
   if (!f.email) falta.push("email (o link, a confirmação e o site no ar chegam por e-mail)");
   if (!f.whatsapp) falta.push("whatsapp");
-  if (!f.plano) falta.push('plano (pergunte qual dos três ela prefere: "mensal", "anual" ou "unico")');
+  if (!f.plano) falta.push('plano (pergunte qual ela prefere: "anual" ou "unico"; a forma de pagar, Pix ou 12x no cartão, ela escolhe no botão)');
   if (!f.briefing) falta.push("briefing (estrutura, layout e estilo combinados)");
   return falta;
 }

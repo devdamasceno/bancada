@@ -359,6 +359,7 @@ export type EstadoPedido = {
   ficha: Ficha;
   valorCobrado: number | null;
   mpLink: string | null;
+  mpLinkCartao: string | null;
   pagamentoStatus: "aguardando" | "aprovado" | "recusado" | "estornado" | null;
   pagoEm: string | null;
   dominio: string | null;
@@ -373,7 +374,7 @@ export async function obterEstadoPedido(id: string): Promise<EstadoPedido | null
   const { data: c, error } = await exigirSupabase()
     .from("conversas")
     .select(
-      "id, numero, status, ficha, valor_cobrado, mp_link, pagamento_status, pago_em, dominio, dominio_status, site_slug, site_status, site_url, geracao_disparada_em",
+      "id, numero, status, ficha, valor_cobrado, mp_link, mp_link_cartao, pagamento_status, pago_em, dominio, dominio_status, site_slug, site_status, site_url, geracao_disparada_em",
     )
     .eq("id", id)
     .maybeSingle();
@@ -386,6 +387,7 @@ export async function obterEstadoPedido(id: string): Promise<EstadoPedido | null
     ficha: { ...fichaVazia(), ...(c.ficha ?? {}) },
     valorCobrado: c.valor_cobrado,
     mpLink: c.mp_link,
+    mpLinkCartao: c.mp_link_cartao ?? null,
     pagamentoStatus: c.pagamento_status,
     pagoEm: c.pago_em,
     dominio: c.dominio,
@@ -400,7 +402,7 @@ export async function obterEstadoPedido(id: string): Promise<EstadoPedido | null
 /** Grava o link de pagamento, o domínio pedido e o endereço provisório reservado. */
 export async function salvarCobranca(
   id: string,
-  c: { valor: number; preferencia: string; link: string; dominio: string | null; dominioStatus: string | null; slug: string },
+  c: { valor: number; preferencia: string; link: string; linkCartao: string | null; dominio: string | null; dominioStatus: string | null; slug: string },
 ) {
   const { error } = await exigirSupabase()
     .from("conversas")
@@ -408,6 +410,7 @@ export async function salvarCobranca(
       valor_cobrado: c.valor,
       mp_preferencia: c.preferencia,
       mp_link: c.link,
+      mp_link_cartao: c.linkCartao,
       pagamento_status: "aguardando",
       dominio: c.dominio,
       dominio_status: c.dominioStatus,

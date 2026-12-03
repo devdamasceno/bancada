@@ -43,7 +43,7 @@ export async function notificarPagamento(id: string, base: string) {
     if (para.length) {
       const html = moldura(
         `<p style="margin:0 0 12px;font-size:18px;font-weight:700">💰 Pagamento aprovado · pedido nº ${esc(p.numero ?? "")}</p>
-<p style="margin:0 0 6px">${esc(f.nome ?? "Cliente")}${f.negocio ? ` · ${esc(f.negocio)}` : ""} ${p.ficha.plano === "mensal" ? `assinou o plano mensal (R$ ${p.valorCobrado}/mês)` : `pagou R$ ${p.valorCobrado} (plano ${p.ficha.plano === "anual" ? "anual" : "pagamento único"})`}.</p>
+<p style="margin:0 0 6px">${esc(f.nome ?? "Cliente")}${f.negocio ? ` · ${esc(f.negocio)}` : ""} ${(p.ficha.plano as string) === "mensal" ? `assinou o plano mensal (R$ ${p.valorCobrado}/mês)` : `pagou o plano ${p.ficha.plano === "unico" ? "pagamento único" : "anual"} (no Pix R$ ${p.valorCobrado}; no cartão o valor é maior, confira no Mercado Pago)`}.</p>
 <p style="margin:0 0 6px">Endereço provisório: ${esc(provisorio ?? "—")}</p>
 <p style="margin:0 0 18px">Domínio: ${esc(linhaDominio(p.dominio, p.dominioStatus))}</p>
 <p style="margin:0 0 18px">O site já está sendo gerado. Se ele não aparecer em alguns minutos, use o botão "Gerar site" no painel.</p>

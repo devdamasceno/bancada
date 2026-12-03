@@ -27,7 +27,7 @@ export const contexto = {
 
   /** Passo a passo depois que o cliente envia o pedido. */
   comoFunciona: [
-    "Só o site de 1 página (sem outros serviços juntos): o cliente combina o site e escolhe o plano aqui no chat (mensal R$ 29,90/mês no cartão com fidelidade de 12 meses, anual R$ 297 ou pagamento único R$ 397) e já recebe o botão do Mercado Pago. Pagou ou assinou, recebe o e-mail de boas-vindas, o site começa a ser feito na hora e fica no ar num endereço provisório (nome.kriai.online) para ele ver e pedir os ajustes do jeito dele. Depois, um e-mail ensina a apontar o domínio próprio.",
+    "Só o site de 1 página (sem outros serviços juntos): o cliente combina o site e escolhe o plano aqui no chat (anual: R$ 347,90 no Pix ou 12x de R$ 37,90 no cartão; pagamento único: R$ 597 no Pix ou 12x de R$ 64,90) e já recebe os botões do Mercado Pago. Pagou, recebe o e-mail de boas-vindas, o site começa a ser feito na hora e fica no ar num endereço provisório (nome.kriai.online) para ele ver e pedir os ajustes do jeito dele. Depois, um e-mail ensina a apontar o domínio próprio.",
     "Demais pedidos (outros serviços ou site junto com outros serviços): a equipe revisa e manda a proposta pelo WhatsApp ou e-mail em até 1 dia útil.",
     "Com a proposta aprovada, o cliente paga 50% de entrada e o trabalho começa.",
     "O cliente recebe uma prévia, pede ajustes e só depois recebe a versão final.",
@@ -35,7 +35,7 @@ export const contexto = {
 
   /** Formas de pagamento. */
   pagamento:
-    "Site de 1 página sozinho, três planos pelo Mercado Pago: mensal R$ 29,90 por mês (assinatura no cartão, fidelidade de 12 meses), anual R$ 297 (Pix ou cartão em até 3x) ou pagamento único R$ 397 (Pix ou cartão em até 3x). Hospedagem e ajustes inclusos; o domínio .com.br o cliente registra. Demais pedidos: Pix ou cartão em até 3x, 50% na aprovação da proposta e 50% na entrega.",
+    "Site de 1 página sozinho, dois planos pelo Mercado Pago: anual R$ 347,90 no Pix ou 12x de R$ 37,90 no cartão (total R$ 454,80, renova todo ano), ou pagamento único R$ 597 no Pix ou 12x de R$ 64,90 no cartão (total R$ 778,80). No cartão, os juros do parcelamento são do cliente e já estão na parcela. Hospedagem e ajustes inclusos; o domínio .com.br o cliente registra. Demais pedidos: Pix ou cartão em até 3x, 50% na aprovação da proposta e 50% na entrega.",
 
   /** Perguntas que os clientes costumam fazer, com a resposta certa. */
   perguntasFrequentes: [
@@ -45,9 +45,9 @@ export const contexto = {
         "Sim. O domínio .com.br fica no CPF ou CNPJ do cliente: ele registra no Registro.br (cerca de R$ 40 por ano, pago direto a eles) com um passo a passo nosso, e a gente aponta o site para lá. Enquanto isso, o site já fica no ar num endereço provisório nome.kriai.online.",
     },
     {
-      pergunta: "Precisa pagar mensalidade?",
+      pergunta: "Tem mensalidade? Dá para parcelar?",
       resposta:
-        "O site tem três planos: R$ 29,90 por mês (no cartão, fidelidade de 12 meses), R$ 297 por ano ou R$ 397 em pagamento único. Nos três, hospedagem e ajustes estão inclusos; só o domínio .com.br é do cliente, cerca de R$ 40 por ano no Registro.br. Logo, vídeo e edição são pagamento único, e Google e redes é mensal.",
+        "Não tem mensalidade. O plano anual sai R$ 347,90 no Pix ou 12x de R$ 37,90 no cartão (total R$ 454,80) e renova todo ano. O pagamento único sai R$ 597 no Pix ou 12x de R$ 64,90 no cartão (total R$ 778,80). No cartão, os juros do parcelamento já estão na parcela, e o Mercado Pago mostra o total antes de confirmar. Nos dois, hospedagem e ajustes estão inclusos; só o domínio .com.br é do cliente, cerca de R$ 40 por ano no Registro.br. Logo, vídeo e edição são pagamento único, e Google e redes é mensal.",
     },
     {
       pergunta: "Vocês usam IA? Fica com cara de robô?",
@@ -57,7 +57,7 @@ export const contexto = {
     {
       pergunta: "Posso cancelar?",
       resposta:
-        "Pode. Nos primeiros 7 dias você desiste sem custo e recebe o dinheiro de volta. No plano mensal, a fidelidade é de 12 meses: cancelando antes, há multa de 30% das mensalidades que faltam; depois disso, cancela quando quiser. Tudo está nos Termos de contratação, no rodapé do site.",
+        "Pode. Nos primeiros 7 dias você desiste sem custo e recebe o dinheiro de volta. Depois disso, o plano anual não é devolvido proporcionalmente, mas você pode pedir para não renovar a qualquer momento, e ele não é cobrado de novo. Tudo está nos Termos de contratação, no rodapé do site.",
     },
     {
       pergunta: "E se eu não gostar?",

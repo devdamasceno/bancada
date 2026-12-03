@@ -1,7 +1,7 @@
 import "server-only";
 import { createHmac, timingSafeEqual } from "node:crypto";
 
-// Mercado Pago (Checkout Pro para Pix/cartão e Assinaturas para o plano mensal). Variáveis na Vercel:
+// Mercado Pago (Checkout Pro: um link só de Pix e um só de cartão em até 12x; Assinaturas ficaram só para pedidos antigos do plano mensal). Variáveis na Vercel:
 //   MERCADOPAGO_ACCESS_TOKEN   → Suas integrações > aplicação > Credenciais de produção > Access Token
 //   MERCADOPAGO_WEBHOOK_SECRET → Suas integrações > aplicação > Webhooks > Assinatura secreta (opcional: camada extra)
 const API = "https://api.mercadopago.com";
@@ -25,6 +25,8 @@ export async function criarPreferencia(p: {
   nome?: string;
   email?: string;
   baseUrl: string;
+  /** pix: só Pix, à vista. cartao: só cartão de crédito, em até 12x com juros pagos pelo cliente. */
+  forma: "pix" | "cartao";
 }): Promise<Preferencia> {
   const voltar = `${p.baseUrl}/pedido/${p.conversaId}`;
   const r = await fetch(`${API}/checkout/preferences`, {
@@ -33,7 +35,7 @@ export async function criarPreferencia(p: {
       Authorization: `Bearer ${token()}`,
       "Content-Type": "application/json",
       // mesmo pedido = mesma preferência, mesmo que o botão seja tocado duas vezes
-      "X-Idempotency-Key": `pref-${p.conversaId}`,
+      "X-Idempotency-Key": `pref-${p.forma}-${p.conversaId}`,
     },
     body: JSON.stringify({
       items: [
@@ -51,8 +53,11 @@ export async function criarPreferencia(p: {
       back_urls: { success: voltar, pending: voltar, failure: voltar },
       auto_return: "approved",
       statement_descriptor: "KRIAI",
-      payment_methods: { installments: 3 },
-      metadata: { numero: p.numero },
+      payment_methods:
+        p.forma === "pix"
+          ? { excluded_payment_types: [{ id: "credit_card" }, { id: "debit_card" }, { id: "prepaid_card" }, { id: "ticket" }], installments: 1 }
+          : { excluded_payment_types: [{ id: "bank_transfer" }, { id: "ticket" }, { id: "debit_card" }, { id: "prepaid_card" }], installments: 12 },
+      metadata: { numero: p.numero, forma: p.forma },
     }),
   });
   if (!r.ok) throw new Error(`Mercado Pago (preferência) respondeu ${r.status}: ${await r.text()}`);

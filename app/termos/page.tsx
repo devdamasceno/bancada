@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { marca, planosSite, termos } from "@/content/site";
+import { formatarReais, marca, planosSite, termos } from "@/content/site";
 import { Topo } from "@/components/Marca";
 import { Rodape } from "@/components/Rodape";
 
-const descricao = `Regras da contratação de sites da ${marca.nome}: planos, pagamento, fidelidade, cancelamento, ajustes, domínio e responsabilidades.`;
+const descricao = `Regras da contratação de sites da ${marca.nome}: planos, pagamento à vista ou parcelado, renovação, cancelamento, ajustes, domínio e responsabilidades.`;
 
 export const metadata: Metadata = {
   title: "Termos de contratação",
@@ -22,7 +22,6 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: "Termos de contratação", description: descricao },
 };
 
-const mensal = planosSite.find((p) => p.id === "mensal")!;
 const anual = planosSite.find((p) => p.id === "anual")!;
 const unico = planosSite.find((p) => p.id === "unico")!;
 
@@ -42,7 +41,7 @@ export default function Termos() {
         <p>
           Estes termos valem para a contratação do site de 1 página da {marca.nome}
           {marca.cnpj ? `, CNPJ ${marca.cnpj}` : ""}, com atendimento 100% online a partir de {marca.cidade}. Ao pagar
-          ou assinar um plano, você confirma que leu e concorda com eles. Outros serviços (vídeo, logo, Google, edição e
+          um plano, você confirma que leu e concorda com eles. Outros serviços (vídeo, logo, Google, edição e
           sites maiores) seguem a proposta enviada pela equipe.
         </p>
 
@@ -60,22 +59,32 @@ export default function Termos() {
         <h2>2. Planos e pagamento</h2>
         <ul>
           <li>
-            <strong>Mensal: {mensal.preco}.</strong> Assinatura cobrada todo mês no cartão de crédito, pelo Mercado
-            Pago, com fidelidade de 12 meses contados da primeira cobrança.
+            <strong>Anual: {formatarReais(anual.valor)} no Pix, à vista, ou 12x de {formatarReais(anual.parcela)} no cartão de crédito
+            (total {formatarReais(anual.totalCartao)}).</strong> Vale por 12 meses a partir da aprovação do pagamento. Para continuar, a
+            renovação é paga pelo valor vigente; avisamos por e-mail 15 dias antes do vencimento.
           </li>
           <li>
-            <strong>Anual: {anual.preco}.</strong> Pago de uma vez no Pix ou no cartão em até 3x, pelo Mercado Pago.
-            Vale por 12 meses. Para continuar, a renovação é paga pelo valor vigente; avisamos por e-mail 15 dias antes
-            do vencimento.
+            <strong>Pagamento único: {formatarReais(unico.valor)} no Pix, à vista, ou 12x de {formatarReais(unico.parcela)} no cartão de
+            crédito (total {formatarReais(unico.totalCartao)}).</strong> Inclui a criação do site e 12 meses de hospedagem e ajustes.
+            Depois disso, você escolhe entre manter o site com a gente no plano anual vigente ou receber os arquivos do site
+            para hospedar onde quiser, sem custo.
           </li>
           <li>
-            <strong>Pagamento único: {unico.preco}.</strong> Pago de uma vez no Pix ou no cartão em até 3x, pelo
-            Mercado Pago. Inclui a criação do site e 12 meses de hospedagem e ajustes. Depois disso, você escolhe entre
-            manter o site com a gente no plano mensal ou anual vigente, ou receber os arquivos do site para hospedar
-            onde quiser, sem custo.
+            Os pagamentos são feitos pelo Mercado Pago. No Pix, o valor é à vista. No cartão, o parcelamento em até 12x tem
+            juros, pagos por você, e o Mercado Pago mostra o valor de cada parcela, a taxa de juros e o total antes de você
+            confirmar. Os valores em 12x acima já incluem esses juros e podem variar alguns centavos conforme a tabela do
+            Mercado Pago no dia; vale sempre o que aparecer no checkout. Parcelando em menos vezes, o total fica menor.
           </li>
-          <li>O site começa a ser feito depois que o pagamento ou a assinatura é aprovado pelo Mercado Pago.</li>
-          <li>Os valores podem mudar para novas contratações. Durante a fidelidade ou o período já pago, o seu valor não muda.</li>
+          <li>
+            O valor do plano é cobrado de uma vez: no cartão, as parcelas são lançadas na fatura do seu cartão pela
+            administradora, e não por nós. Não há mensalidade nem fidelidade.
+          </li>
+          <li>O site começa a ser feito depois que o pagamento é aprovado pelo Mercado Pago.</li>
+          <li>Os valores podem mudar para novas contratações. Durante o período já pago, o seu valor não muda.</li>
+          <li>
+            Quem contratou o antigo plano mensal continua com as regras da versão dos termos aceita na contratação até o
+            fim da fidelidade, e pode migrar para o plano anual quando quiser.
+          </li>
         </ul>
 
         <h2>3. Direito de arrependimento</h2>
@@ -85,24 +94,27 @@ export default function Termos() {
           WhatsApp {marca.whatsapp}. Devolvemos o valor pago pelo mesmo meio de pagamento, e o site sai do ar.
         </p>
 
-        <h2>4. Cancelamento e fidelidade do plano mensal</h2>
+        <h2>4. Cancelamento e renovação</h2>
         <ul>
-          <li>Depois dos 12 meses de fidelidade, o plano segue mês a mês e você cancela quando quiser, sem multa.</li>
           <li>
-            Se cancelar antes de completar 12 meses (fora do prazo de arrependimento), é cobrada uma multa de 30% do
-            valor das mensalidades que faltam para completar a fidelidade. Exemplo: cancelando no 4º mês, faltam 8
-            mensalidades de {mensal.preco.replace("/mês", "")}, e a multa é de 30% delas.
+            Depois do prazo de arrependimento, o valor do período já pago não é devolvido proporcionalmente, porque o site
+            foi criado e a hospedagem do período foi reservada para você. O site continua no ar até o fim do período pago.
           </li>
-          <li>Cancelar a assinatura direto no Mercado Pago também conta como pedido de cancelamento.</li>
-          <li>Com o plano cancelado, o site sai do ar no fim do período já pago.</li>
-          <li>Os planos anual e único não têm devolução proporcional depois do prazo de arrependimento.</li>
+          <li>
+            Você pode pedir para não renovar o plano anual a qualquer momento, por e-mail ou WhatsApp. Sem renovação, o site
+            sai do ar no fim do período pago, e você pode pedir os arquivos do site antes disso.
+          </li>
+          <li>
+            Se você contestar a compra com a administradora do cartão (chargeback) fora do prazo de arrependimento, o site
+            pode ser suspenso até a situação ser resolvida.
+          </li>
         </ul>
 
-        <h2>5. Atraso no pagamento</h2>
+        <h2>5. Renovação não paga</h2>
         <p>
-          Se uma mensalidade não for paga, avisamos por e-mail ou WhatsApp. Com 15 dias de atraso, o site pode ser
-          suspenso até a regularização. Com 60 dias de atraso, o plano é cancelado, com a multa do item 4 se ainda
-          estiver na fidelidade. O mesmo vale para a renovação do plano anual não paga.
+          Se a renovação do plano anual não for paga até o vencimento, avisamos por e-mail ou WhatsApp. Com 15 dias de
+          atraso, o site pode ser suspenso até o pagamento. Com 60 dias, o plano é encerrado e o site sai do ar, sem
+          nenhuma cobrança adicional.
         </p>
 
         <h2>6. Domínio</h2>

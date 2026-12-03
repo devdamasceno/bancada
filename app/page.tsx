@@ -2,7 +2,7 @@ import Link from "next/link";
 import { contexto } from "@/content/atendente";
 import { landing as t } from "@/content/landing";
 import { seo } from "@/content/seo";
-import { formatarReais, marca, planosSite, servicos } from "@/content/site";
+import { formasSite, formatarReais, marca, servicos } from "@/content/site";
 import { Campanhas, Fechamento } from "@/components/Campanhas";
 import { BarraDeCores, MarcasDeCorte } from "@/components/Grafica";
 import { Modelos } from "@/components/Modelos";
@@ -179,8 +179,8 @@ function Precos() {
                 <p className="preco-prazo">{s.prazo === "mensal" ? "Todo mês" : `Pronto ${s.prazo.startsWith("no ") ? s.prazo : `em ${s.prazo}`}`}</p>
                 {s.id === "site" && (
                   <ul className="planos-site" aria-label="Planos do site">
-                    {planosSite.map((pl) => (
-                      <li key={pl.id} className={pl.recorrente ? "destaque" : ""}>
+                    {formasSite.map((pl) => (
+                      <li key={pl.id} className={pl.destaque ? "destaque" : ""}>
                         <span className="plano-nome">{pl.nome}</span>
                         <b>{pl.preco}</b>
                         <small>{pl.detalhe}</small>

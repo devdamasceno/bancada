@@ -11,7 +11,7 @@ type Props = {
   salvando: boolean;
   numeroPedido: string | null;
   /** Site de 1 página: link do Mercado Pago e a página para acompanhar. */
-  pagamento?: { link: string; acompanhar: string } | null;
+  pagamento?: { link: string; linkCartao: string | null; acompanhar: string } | null;
   enviando: boolean;
   erroEnvio: string | null;
   novidades: boolean;
@@ -51,7 +51,6 @@ export function Ficha(p: Props) {
       | string
       | undefined;
   // site sozinho com plano escolhido: mostra o valor do plano; senão, a soma dos preços de entrada
-  const recorrente = !!(soSite && plano?.recorrente);
   const valorMostrado = soSite && plano ? plano.valor : p.valor;
   const campos = [...CAMPOS_PROGRESSO, ...CAMPOS_EXTRAS] as const;
   const pronta = prontaParaEnviar(p.ficha);
@@ -98,7 +97,7 @@ export function Ficha(p: Props) {
         <span className="rotulo">{soSite && plano ? `Plano ${plano.nome.toLowerCase()}` : t.aPartirDe}</span>
         <b>
           {valorMostrado ? formatarReais(valorMostrado) : "—"}
-          {valorMostrado && (recorrente || (!plano && soSite)) ? "/mês" : ""}
+          {valorMostrado && soSite ? (plano ? " no Pix" : " por ano") : ""}
         </b>
       </div>
 
@@ -109,10 +108,15 @@ export function Ficha(p: Props) {
             <>
               <p>{t.sucessoPagar(p.numeroPedido)}</p>
               <a className="fechar" href={p.pagamento.link}>
-                {t.pagar(valorMostrado ? formatarReais(valorMostrado) : "", recorrente)}
+                {t.pagarPix(valorMostrado ? formatarReais(valorMostrado) : "")}
               </a>
+              {p.pagamento.linkCartao && plano && (
+                <a className="fechar fechar-cartao" href={p.pagamento.linkCartao}>
+                  {t.pagarCartao(formatarReais(plano.parcela))}
+                </a>
+              )}
               <small className="ficha-dica">
-                {recorrente ? t.assinarDica : t.pagarDica} <a href={p.pagamento.acompanhar}>{t.acompanhar}</a>
+                {t.pagarDica} <a href={p.pagamento.acompanhar}>{t.acompanhar}</a>
               </small>
               <small className="ficha-dica">
                 {termos.aceite}{" "}

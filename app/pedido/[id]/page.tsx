@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { after } from "next/server";
 import Link from "next/link";
-import { marca, planoDoSite, termos } from "@/content/site";
+import { formatarReais, marca, planoDoSite, termos } from "@/content/site";
 import { Topo } from "@/components/Marca";
 import { Rodape } from "@/components/Rodape";
 import { obterEstadoPedido, usandoArquivoLocal } from "@/lib/db";
@@ -103,20 +103,21 @@ async function Estado({ params, searchParams }: { params: Params; searchParams: 
           <>
             <p>
               {p.pagamentoStatus === "recusado"
-                ? plano.recorrente
-                  ? "Você pode tentar de novo com outro cartão."
-                  : "Você pode tentar de novo com outro cartão ou com Pix."
+                ? "Você pode tentar de novo com outro cartão ou com Pix."
                 : processando
                   ? "O Mercado Pago está confirmando. Esta página se atualiza sozinha."
-                  : plano.recorrente
-                    ? `Site de 1 página no plano mensal: ${plano.preco} no cartão, com fidelidade de 12 meses. Assim que a assinatura for aprovada, começamos.`
-                    : `Site de 1 página no plano ${plano.nome.toLowerCase()}: ${plano.preco}, com Pix ou cartão em até 3x. Assim que o pagamento for aprovado, começamos.`}
+                  : `Site de 1 página no plano ${plano.nome.toLowerCase()}: ${formatarReais(plano.valor)} no Pix ou 12x de ${formatarReais(plano.parcela)} no cartão (total ${formatarReais(plano.totalCartao)}, juros do parcelamento já incluídos). Assim que o pagamento for aprovado, começamos.`}
             </p>
             {!processando && (
-              <p>
+              <p className="pedido-pagar">
                 <a className="botao" href={p.mpLink}>
-                  {plano.recorrente ? `Assinar por ${plano.preco}` : "Pagar com Mercado Pago"}
+                  Pagar {formatarReais(plano.valor)} no Pix
                 </a>
+                {p.mpLinkCartao && (
+                  <a className="botao botao-neutro" href={p.mpLinkCartao}>
+                    12x de {formatarReais(plano.parcela)} no cartão
+                  </a>
+                )}
               </p>
             )}
             {!processando && (

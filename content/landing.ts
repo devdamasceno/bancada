@@ -12,7 +12,7 @@ export const landing = {
   botao: "Montar meu plano grátis",
   botaoHero: "Montar meu site",
   botaoSecundario: "Ver modelos",
-  nota: "Site a partir de R$ 29,90 por mês · ou R$ 397 em pagamento único",
+  nota: "Site a partir de 12x de R$ 37,90 · ou R$ 347,90 no Pix",
   siga: {
     titulo: "Siga a Kriai",
     texto:
@@ -36,7 +36,7 @@ export const landing = {
     texto:
       "Preço de entrada de cada serviço. Dá para começar por um e somar os outros depois. Projeto personalizado recebe orçamento sem compromisso.",
     rodape:
-      "Site em três planos: R$ 29,90/mês no cartão (fidelidade de 12 meses), R$ 297/ano ou R$ 397 à vista, no Pix ou cartão em até 3x. Hospedagem e ajustes inclusos, e o site já sai no ar em seunegocio.kriai.online. O domínio próprio (.com.br) fica no seu nome no Registro.br, cerca de R$ 40 por ano.",
+      "Site anual por R$ 347,90 no Pix ou 12x de R$ 37,90 no cartão (total R$ 454,80), ou pagamento único por R$ 597 no Pix ou 12x de R$ 64,90 (total R$ 778,80). No cartão, os juros do parcelamento já estão no valor da parcela. Hospedagem e ajustes inclusos, e o site já sai no ar em seunegocio.kriai.online. O domínio próprio (.com.br) fica no seu nome no Registro.br, cerca de R$ 40 por ano.",
   },
 
   campanhas: {
@@ -60,7 +60,7 @@ export const landing = {
       },
       {
         titulo: "Escolhe o plano e paga na hora",
-        texto: "R$ 29,90 por mês no cartão, R$ 297 por ano ou R$ 397 de uma vez, pelo Mercado Pago. O e-mail de boas-vindas chega assim que o pagamento é aprovado.",
+        texto: "Anual: R$ 347,90 no Pix ou 12x de R$ 37,90 no cartão. Único: R$ 597 no Pix ou 12x de R$ 64,90. Tudo pelo Mercado Pago. O e-mail de boas-vindas chega assim que o pagamento é aprovado.",
       },
       {
         titulo: "A IA cria e publica o site",

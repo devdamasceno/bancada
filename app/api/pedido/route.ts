@@ -34,13 +34,13 @@ export async function POST(request: Request) {
       // Mercado Pago fora do ar: o pedido já foi confirmado e segue pelo caminho normal
       console.error("[pedido] cobrança", id, err);
       const de = await obterConversa(id);
-      f = { numero: de?.conversa.numero ?? null, link: null, acompanhar: null };
+      f = { numero: de?.conversa.numero ?? null, link: null, linkCartao: null, acompanhar: null };
     }
     if (!f?.numero) return Response.json({ erro: "servidor" }, { status: 500 });
 
     // Depois de responder ao cliente: avalia o lead e avisa você por e-mail (só na primeira vez).
     if (!jaEnviado) after(() => processarPedidoEnviado(id, base));
-    return Response.json({ numero: f.numero, pagamento: f.link, acompanhar: f.link ? f.acompanhar : null });
+    return Response.json({ numero: f.numero, pagamento: f.link, pagamentoCartao: f.linkCartao ?? null, acompanhar: f.link ? f.acompanhar : null });
   } catch (err) {
     console.error("[pedido]", err);
     return Response.json({ erro: "servidor" }, { status: 500 });

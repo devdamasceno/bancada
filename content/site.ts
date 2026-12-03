@@ -40,10 +40,10 @@ export const servicos: Servico[] = [
   {
     id: "site",
     nome: "Site",
-    aPartirDe: 29.9,
-    unidade: "por mês",
+    aPartirDe: 347.9,
+    unidade: "por ano",
     inclui:
-      "Site de 1 página com botão de WhatsApp, formulário e versão para celular, com hospedagem e ajustes do seu jeito (cor, imagens, textos). Planos: R$ 29,90 por mês (fidelidade de 12 meses), R$ 297 por ano ou R$ 397 em pagamento único.",
+      "Site de 1 página com botão de WhatsApp, formulário e versão para celular, com hospedagem e ajustes do seu jeito (cor, imagens, textos). Planos: anual por R$ 347,90 no Pix ou 12x de R$ 37,90 no cartão (total R$ 454,80), ou pagamento único por R$ 597 no Pix ou 12x de R$ 64,90 no cartão (total R$ 778,80).",
     foraDoPrecoDeEntrada: "Mais páginas, agendamento online, loja virtual, blog e o registro do domínio (feito pelo cliente no Registro.br).",
     prazo: "no mesmo dia",
     gatilhos: ["site", "landing", "pagina", "loja", "e-commerce", "ecommerce", "agendamento", "cardapio", "portfolio", "blog", "dominio"],
@@ -105,32 +105,64 @@ export const formatarReais = (v: number) =>
 
 /* ---------- planos do site ---------- */
 
-export type PlanoId = "mensal" | "anual" | "unico";
+export type PlanoId = "anual" | "unico";
 
 export type Plano = {
   id: PlanoId;
   nome: string;
+  /** Valor no Pix, à vista. É o mínimo que o pagamento precisa ter para ser aceito. */
   valor: number;
-  /** Como o valor aparece: "R$ 29,90/mês". */
+  /** Valor-base do link do cartão. O Mercado Pago soma os juros do parcelamento, pagos pelo cliente. */
+  cartao: number;
+  /** Parcela em 12x e total no cartão, como o cliente vê no checkout (juros do Mercado Pago já somados). */
+  parcela: number;
+  totalCartao: number;
+  /** Como o valor aparece: "R$ 347,90 no Pix". */
   preco: string;
   detalhe: string;
-  /** Assinatura no cartão (cobrança automática todo mês) ou pagamento avulso (Pix ou cartão em até 3x). */
-  recorrente: boolean;
 };
 
-/** Os três jeitos de pagar o site. O domínio .com.br é registrado pelo cliente e não entra no valor. */
+/**
+ * Os dois planos do site. Pix à vista pelo valor cheio; cartão em até 12x com os juros do parcelamento por conta
+ * do cliente, para a Kriai receber na hora sem perder com a taxa. O domínio .com.br é registrado pelo cliente.
+ */
 export const planosSite: Plano[] = [
-  { id: "mensal", nome: "Mensal", valor: 29.9, preco: "R$ 29,90/mês", detalhe: "No cartão, com fidelidade de 12 meses", recorrente: true },
-  { id: "anual", nome: "Anual", valor: 297, preco: "R$ 297/ano", detalhe: "Sai R$ 24,75 por mês · Pix ou cartão em até 3x", recorrente: false },
-  { id: "unico", nome: "Pagamento único", valor: 397, preco: "R$ 397", detalhe: "Paga uma vez só · Pix ou cartão em até 3x", recorrente: false },
+  {
+    id: "anual",
+    nome: "Anual",
+    valor: 347.9,
+    cartao: 372.45,
+    parcela: 37.9,
+    totalCartao: 454.8,
+    preco: "R$ 347,90 no Pix",
+    detalhe: "ou 12x de R$ 37,90 no cartão (total R$ 454,80) · renova todo ano",
+  },
+  {
+    id: "unico",
+    nome: "Pagamento único",
+    valor: 597,
+    cartao: 637.79,
+    parcela: 64.9,
+    totalCartao: 778.8,
+    preco: "R$ 597 no Pix",
+    detalhe: "ou 12x de R$ 64,90 no cartão (total R$ 778,80) · paga uma vez só",
+  },
 ];
 
-export const PLANO_PADRAO: PlanoId = "mensal";
+/** As três formas de pagar que aparecem na tabela de preços. */
+export const formasSite = [
+  { id: "anual-12x", nome: "Anual em 12x", preco: "12x de R$ 37,90", detalhe: "No cartão · total R$ 454,80 · renova todo ano", destaque: true },
+  { id: "anual-pix", nome: "Anual no Pix", preco: "R$ 347,90", detalhe: "À vista · renova todo ano", destaque: false },
+  { id: "unico", nome: "Pagamento único", preco: "R$ 597", detalhe: "No Pix, ou 12x de R$ 64,90 no cartão (total R$ 778,80) · paga uma vez só", destaque: false },
+];
+
+export const PLANO_PADRAO: PlanoId = "anual";
+
 
 /** Termos de contratação (página /termos). Mude a versão sempre que o texto mudar. */
 export const termos = {
-  versao: "2026-12-02",
-  aceite: "Ao pagar ou assinar, você concorda com os",
+  versao: "2026-12-02.2",
+  aceite: "Ao pagar, você concorda com os",
   link: "Termos de contratação",
 };
 export const planoDoSite = (id?: string | null) => planosSite.find((p) => p.id === id) ?? planosSite.find((p) => p.id === PLANO_PADRAO)!;
@@ -214,10 +246,9 @@ export const ficha = {
   sucessoTitulo: "Pedido enviado",
   sucesso: (numero: string) => `Pedido nº ${numero}. Respondemos em até ${marca.prazoResposta} pelo contato da ficha.`,
   sucessoPagar: (numero: string) => `Pedido nº ${numero}. Falta só o pagamento: aprovou, o seu site começa a ser feito na hora.`,
-  pagar: (valor: string, recorrente = false) =>
-    recorrente ? `Assinar por ${valor || "R$ 29,90"}/mês` : valor ? `Pagar ${valor} com Mercado Pago` : "Pagar com Mercado Pago",
-  pagarDica: "Pix ou cartão em até 3x, no ambiente seguro do Mercado Pago.",
-  assinarDica: "Cobrança mensal no cartão, no ambiente seguro do Mercado Pago. Fidelidade de 12 meses.",
+  pagarPix: (valor: string) => `Pagar ${valor} no Pix`,
+  pagarCartao: (parcela: string) => `ou 12x de ${parcela} no cartão`,
+  pagarDica: "No ambiente seguro do Mercado Pago. No cartão, os juros do parcelamento aparecem antes de você confirmar.",
   acompanhar: "Acompanhar o pedido",
   erroEnvio: "O pedido não foi enviado porque o servidor não respondeu. Tente de novo em instantes.",
   campos: {

@@ -185,7 +185,7 @@ async function Detalhe({ params }: { params: PageProps<"/admin/[id]">["params"] 
               <dt>Pagamento</dt>
               <dd>
                 {pedido.pagamentoStatus === "aprovado"
-                  ? `aprovado${pedido.pagoEm ? ` em ${dataHora(pedido.pagoEm)}` : ""} · ${formatarReais(Number(pedido.valorCobrado))}${pedido.ficha.plano === "mensal" ? "/mês" : ""}`
+                  ? `aprovado${pedido.pagoEm ? ` em ${dataHora(pedido.pagoEm)}` : ""} · ${formatarReais(Number(pedido.valorCobrado))}${(pedido.ficha.plano as string) === "mensal" ? "/mês" : ""}`
                   : pedido.pagamentoStatus}
               </dd>
               <dt>Site</dt>

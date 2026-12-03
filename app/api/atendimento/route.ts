@@ -33,7 +33,7 @@ const texto = (v: unknown, max: number) => (typeof v === "string" ? v.trim().sli
 export type EventoAtendimento =
   | { tipo: "texto"; delta: string }
   | { tipo: "ficha"; ficha: Ficha; valor: number }
-  | { tipo: "pagamento"; numero: string; link: string; acompanhar: string }
+  | { tipo: "pagamento"; numero: string; link: string; linkCartao: string | null; acompanhar: string }
   | { tipo: "salvo" }
   | { tipo: "recusa" }
   | { tipo: "erro"; codigo: "servidor" | "limite" | "devagar" }
@@ -247,14 +247,12 @@ export async function POST(request: Request) {
                 const jaEnviado = salvo.conversa.status === "enviado";
                 const f = await fecharPedido(id, base);
                 if (!f?.link || !f.acompanhar) throw new Error("link não gerado");
-                enviar({ tipo: "pagamento", numero: f.numero, link: f.link, acompanhar: f.acompanhar });
+                enviar({ tipo: "pagamento", numero: f.numero, link: f.link, linkCartao: f.linkCartao, acompanhar: f.acompanhar });
                 if (!jaEnviado && !avisoPedido) avisoPedido = processarPedidoEnviado(id, base);
                 resultados.push({
                   type: "tool_result",
                   tool_use_id: chamada.id,
-                  content: f.recorrente
-                    ? `Pedido nº ${f.numero} confirmado no plano mensal. O botão "Assinar por R$ 29,90/mês" já apareceu na ficha: a assinatura é no cartão, pelo Mercado Pago, com fidelidade de 12 meses. Não escreva o link no texto.`
-                    : `Pedido nº ${f.numero} confirmado. O botão "Pagar ${f.valor ? formatarReais(f.valor) : ""} com Mercado Pago" já apareceu na ficha (Pix ou cartão em até 3x). Não escreva o link no texto.`,
+                  content: `Pedido nº ${f.numero} confirmado. Já apareceram na ficha dois botões: "Pagar ${f.valor ? formatarReais(f.valor) : ""} no Pix" e "ou 12x de ${f.parcela ? formatarReais(f.parcela) : ""} no cartão" (os juros do parcelamento são do cliente e aparecem no Mercado Pago antes de confirmar). Não escreva os links no texto.`,
                 });
               } catch (err) {
                 console.error("[atendimento] pagamento", id, err);

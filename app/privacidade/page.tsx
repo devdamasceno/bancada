@@ -103,7 +103,7 @@ export default function Privacidade() {
             <strong>Vercel</strong>: hospeda o nosso site e os sites dos clientes.
           </li>
           <li>
-            <strong>Mercado Pago</strong>: processa pagamentos e assinaturas.
+            <strong>Mercado Pago</strong>: processa os pagamentos (Pix e cartão).
           </li>
           <li>
             <strong>Resend</strong>: envia os e-mails do pedido e do site no ar.

@@ -12,7 +12,7 @@ export function FormLink() {
         <label htmlFor="titulo" className="rotulo">O que está sendo cobrado</label>
         <input id="titulo" name="titulo" defaultValue="Site Kriai · plano anual" maxLength={120} required />
         <label htmlFor="parcela" className="rotulo">Valor de cada parcela (R$)</label>
-        <input id="parcela" name="parcela" inputMode="decimal" defaultValue="29,90" required />
+        <input id="parcela" name="parcela" inputMode="decimal" defaultValue="37,90" required />
         <label htmlFor="parcelas" className="rotulo">Número de parcelas</label>
         <input id="parcelas" name="parcelas" inputMode="numeric" defaultValue="12" required />
         <button className="botao adm-botao-fita" disabled={pendente}>{pendente ? "Gerando…" : "Gerar link de pagamento"}</button>

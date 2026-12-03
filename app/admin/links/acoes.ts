@@ -15,7 +15,7 @@ export async function gerarLink(_: EstadoLink, dados: FormData): Promise<EstadoL
   const parcela = numero(dados.get("parcela"));
   const parcelas = Math.round(numero(dados.get("parcelas")));
   if (titulo.length < 3) return { erro: "Escreva o que está sendo cobrado." };
-  if (!(parcela >= 1)) return { erro: "Informe o valor da parcela, por exemplo 29,90." };
+  if (!(parcela >= 1)) return { erro: "Informe o valor da parcela, por exemplo 37,90." };
   if (!(parcelas >= 1 && parcelas <= 12)) return { erro: "As parcelas vão de 1 a 12." };
   const valor = Math.round(parcela * parcelas * 100) / 100;
   const h = await headers();
