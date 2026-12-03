@@ -5,7 +5,7 @@ import { CabecaSecao, MarcasDeCorte } from "@/components/Grafica";
 /** Modelos demonstrativos por segmento (barbearia, confeitaria, clínica, delivery). */
 export function Modelos() {
   return (
-    <section className="secao largura" aria-labelledby="t-modelos">
+    <section className="secao largura" id="modelos" aria-labelledby="t-modelos">
       <CabecaSecao id="t-modelos" titulo={t.modelos.titulo} texto={t.modelos.texto} />
       <div className="modelos">
         {modelos.map((m) => (

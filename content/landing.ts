@@ -32,7 +32,10 @@ export const landing = {
   whatsappMensagem: "Olá, Kriai! Vim pelo site e quero conversar sobre a divulgação do meu negócio.",
 
   nav: [
+    { rotulo: "Modelos", href: "/#modelos" },
     { rotulo: "Preços", href: "/#precos" },
+    { rotulo: "Como funciona", href: "/#como-funciona" },
+    { rotulo: "Dúvidas", href: "/#duvidas" },
     { rotulo: "Campanhas", href: "/portfolio" },
     { rotulo: "Atendimento", href: "/conversa" },
   ],

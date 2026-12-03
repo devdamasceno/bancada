@@ -221,7 +221,7 @@ function IconeBomSaber({ nome }: { nome: string }) {
 
 function ComoFunciona({ duvidas }: { duvidas: { pergunta: string; resposta: string }[] }) {
   return (
-    <section className="secao largura" aria-labelledby="t-como">
+    <section className="secao largura" id="como-funciona" aria-labelledby="t-como">
       <div className="dividido">
         <div className="dividido-lado">
           <h2 id="t-como" className="titulo-xl">
@@ -242,7 +242,7 @@ function ComoFunciona({ duvidas }: { duvidas: { pergunta: string; resposta: stri
         <p className="nota">{t.comoFunciona.nota}</p>
       </div>
       {duvidas.length > 0 && (
-        <div className="dividido duvidas-bloco">
+        <div className="dividido duvidas-bloco" id="duvidas">
           <div className="dividido-lado">
             <h2 id="t-duvidas" className="titulo-lg">
               {t.duvidas.titulo}

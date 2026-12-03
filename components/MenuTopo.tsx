@@ -12,7 +12,7 @@ export function MenuTopo({ itens, whatsapp, rotuloWhatsapp }: { itens: Item[]; w
   useEffect(() => {
     if (!aberto) return;
     const tecla = (e: KeyboardEvent) => e.key === "Escape" && setAberto(false);
-    const largura = () => window.innerWidth > 900 && setAberto(false);
+    const largura = () => window.innerWidth > 1100 && setAberto(false);
     window.addEventListener("keydown", tecla);
     window.addEventListener("resize", largura);
     return () => {
