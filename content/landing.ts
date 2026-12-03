@@ -36,7 +36,7 @@ export const landing = {
     { rotulo: "Campanhas", href: "/portfolio" },
     { rotulo: "Atendimento", href: "/conversa" },
   ],
-  botaoTopo: "Montar meu plano",
+  botaoTopo: "WhatsApp",
 
   precos: {
     titulo: "Tabela de preços",
