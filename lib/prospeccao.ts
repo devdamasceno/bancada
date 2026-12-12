@@ -347,6 +347,7 @@ export function mensagemAbordagem(
   etapa: "primeira" | "acompanhamento",
 ) {
   if (p.tipo === "agencia") return mensagemAgencia(p.nome, etapa);
+  if (ehSalao(p.segmento)) return mensagemSalao(p.nome, etapa);
   const m = modeloDoSegmento(p.segmento);
   const modelo = m.tipo ? `Olha o modelo que a gente fez pra ${m.tipo}: ${m.link}` : `Olha alguns modelos que a gente já fez: ${m.link}`;
   if (etapa === "acompanhamento") {
@@ -357,6 +358,20 @@ export function mensagemAbordagem(
     return `Oi! Vi a ${p.nome} no Google e no Instagram e notei que não tem um site onde o cliente veja serviços, horários e fotos antes de chamar.\n\n${oferta}`;
   }
   return `Oi! Vi a ${p.nome} no Google e não encontrei um site de vocês, um lugar onde o cliente veja serviços, horários e fotos antes de chamar.\n\n${oferta}`;
+}
+
+/** Salão de beleza (não barbearia): a oferta é o agendamento online, não o site. */
+export function ehSalao(segmento: string) {
+  const s = segmento.toLowerCase();
+  if (/barbe/.test(s)) return false;
+  return /salão|salao|cabel|beleza|estética|estetica|unha|manicure|hair|escova|cacho/.test(s);
+}
+
+export function mensagemSalao(nome: string, etapa: "primeira" | "acompanhamento") {
+  if (etapa === "acompanhamento") {
+    return `Oi! Aqui é o Sérgio, da Kriai, de novo. Conseguiram pensar no agendamento online pro ${nome}? A cliente marca sozinha pelo celular e vocês param de responder mensagem só pra marcar horário.\n\nSe fizer sentido, me chama que eu mostro como ficaria. Se não for o momento, sem problema!`;
+  }
+  return `Oi! Tudo bem? Sou o Sérgio, da Kriai. Vi o perfil de ${nome} no Google e pensei em vocês.\n\nA gente cria um agendamento online com o nome do salão: a cliente escolhe o serviço e o horário pelo celular, e vocês veem tudo organizado, sem o vai e vem de mensagem pra marcar. Fica pronto rápido.\n\nPosso mostrar como ficaria o de vocês?`;
 }
 
 /** Parceria white label: a agência vende, a Kriai desenvolve por trás com a marca da agência. */
