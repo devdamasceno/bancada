@@ -364,7 +364,7 @@ export function mensagemAbordagem(
 export function ehSalao(segmento: string) {
   const s = segmento.toLowerCase();
   if (/barbe/.test(s)) return false;
-  return /salão|salao|cabel|beleza|estética|estetica|unha|manicure|hair|escova|cacho/.test(s);
+  return /salão|salao|cabel|beleza|estética|estetica|unha|manicure|hair|escova/.test(s) || /\bcach(os?|ead[oa]s?)\b/.test(s);
 }
 
 export function mensagemSalao(nome: string, etapa: "primeira" | "acompanhamento") {
