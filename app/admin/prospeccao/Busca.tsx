@@ -4,16 +4,18 @@ import { useActionState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { buscarLeads, type EstadoBusca } from "./acoes";
+import { SEGMENTOS_QUADRA, type TipoProspect } from "@/lib/prospeccao-tipos";
 
-export function FormBusca({ segmento, local, tipo = "cliente" }: { segmento?: string; local?: string; tipo?: "cliente" | "agencia" }) {
+export function FormBusca({ segmento, local, tipo = "cliente" }: { segmento?: string; local?: string; tipo?: TipoProspect }) {
   const [estado, acao, pendente] = useActionState<EstadoBusca, FormData>(buscarLeads, { segmento, local, tipo });
   const agencia = tipo === "agencia";
-  const extra: Record<string, string> = agencia ? { tipo: "agencia" } : {};
+  const quadra = tipo === "quadra";
+  const extra: Record<string, string> = tipo !== "cliente" ? { tipo } : {};
   const router = useRouter();
   // depois da busca, a lista abaixo passa a mostrar só esse segmento e local
   useEffect(() => {
     if (!estado.segmento || !estado.local || (estado.segmento === segmento && estado.local === local)) return;
-    const q = new URLSearchParams({ ...(tipo === "agencia" ? { tipo } : {}), segmento: estado.segmento, local: estado.local });
+    const q = new URLSearchParams({ ...(tipo !== "cliente" ? { tipo } : {}), segmento: estado.segmento, local: estado.local });
     router.replace(`/admin/prospeccao?${q}`, { scroll: false });
   }, [estado, segmento, local, router, tipo]);
   return (
@@ -21,13 +23,19 @@ export function FormBusca({ segmento, local, tipo = "cliente" }: { segmento?: st
       <input type="hidden" name="tipo" value={tipo} />
       <div className="prosp-campos">
         <label>
-          {agencia ? "Tipo de agência" : "Segmento"}
+          {agencia ? "Tipo de agência" : quadra ? "Tipo de quadra" : "Segmento"}
           <input
             name="segmento"
-            required={!agencia}
-            defaultValue={estado.segmento ?? (agencia ? "agência de marketing digital" : "")}
-            placeholder={agencia ? "ex.: agência de marketing digital, agência de publicidade" : "ex.: barbearia, confeitaria, clínica de estética"}
-            list={agencia ? "prosp-agencias" : "prosp-segmentos"}
+            required={tipo === "cliente"}
+            defaultValue={estado.segmento ?? (agencia ? "agência de marketing digital" : quadra ? "quadra de beach tennis" : "")}
+            placeholder={
+              agencia
+                ? "ex.: agência de marketing digital, agência de publicidade"
+                : quadra
+                  ? "ex.: quadra de beach tennis, quadra society, padel"
+                  : "ex.: barbearia, confeitaria, clínica de estética"
+            }
+            list={agencia ? "prosp-agencias" : quadra ? "prosp-quadras" : "prosp-segmentos"}
           />
         </label>
         <label>
@@ -35,11 +43,16 @@ export function FormBusca({ segmento, local, tipo = "cliente" }: { segmento?: st
           <input name="local" required defaultValue={estado.local ?? ""} placeholder="ex.: Juiz de Fora, MG ou bairro São Mateus, Juiz de Fora" />
         </label>
         <button type="submit" className="adm-botao-fita" disabled={pendente}>
-          {pendente ? "Buscando…" : agencia ? "Buscar 10 agências" : "Buscar 10 leads"}
+          {pendente ? "Buscando…" : agencia ? "Buscar 10 agências" : quadra ? "Buscar 10 arenas" : "Buscar 10 leads"}
         </button>
       </div>
       <datalist id="prosp-segmentos">
         {["barbearia", "salão de beleza", "confeitaria", "restaurante", "delivery", "clínica", "consultório odontológico", "fisioterapia", "oficina mecânica", "pet shop", "loja de roupas", "personal trainer"].map((s) => (
+          <option key={s} value={s} />
+        ))}
+      </datalist>
+      <datalist id="prosp-quadras">
+        {SEGMENTOS_QUADRA.map((s) => (
           <option key={s} value={s} />
         ))}
       </datalist>
@@ -48,7 +61,17 @@ export function FormBusca({ segmento, local, tipo = "cliente" }: { segmento?: st
           <option key={s} value={s} />
         ))}
       </datalist>
-      {agencia ? (
+      {quadra ? (
+        <ul className="prosp-regras">
+          <li>
+            <b>Objetivo:</b> vender o Jogo Marcado (reserva online de quadras + jogo aberto), com 3 dias grátis
+          </li>
+          <li>
+            <b>Obrigatório:</b> funcionando e com telefone · <b>Pontuam mais:</b> celular (WhatsApp), sem reserva online, avaliações recentes e
+            movimento · <b>Pontuam menos:</b> quem já usa um sistema de reserva
+          </li>
+        </ul>
+      ) : agencia ? (
         <ul className="prosp-regras">
           <li>
             <b>Objetivo:</b> parceria white label. A agência vende, a Kriai desenvolve com a marca dela
@@ -69,11 +92,11 @@ export function FormBusca({ segmento, local, tipo = "cliente" }: { segmento?: st
       )}
       {(segmento || local) && (
         <p className="prosp-dica">
-          Mostrando {agencia ? "as agências salvas" : "os leads salvos"} de {[segmento, local].filter(Boolean).join(" em ")}.{" "}
+          Mostrando {agencia ? "as agências salvas" : quadra ? "as arenas salvas" : "os leads salvos"} de {[segmento, local].filter(Boolean).join(" em ")}.{" "}
           <Link href={`/admin/prospeccao/abordagem?${new URLSearchParams({ ...extra, ...(segmento ? { segmento } : {}), ...(local ? { local } : {}) })}`}>
-            Abordar {agencia ? "estas" : "estes"}
+            Abordar {agencia || quadra ? "estas" : "estes"}
           </Link>{" "}
-          · <Link href={agencia ? "/admin/prospeccao?tipo=agencia" : "/admin/prospeccao"}>Ver {agencia ? "todas" : "todos"}</Link>
+          · <Link href={tipo === "cliente" ? "/admin/prospeccao" : `/admin/prospeccao?tipo=${tipo}`}>Ver {agencia || quadra ? "todas" : "todos"}</Link>
         </p>
       )}
       {pendente && <p className="prosp-dica">Lendo até 60 empresas no Google… leva uns 10 segundos.</p>}

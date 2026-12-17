@@ -78,9 +78,12 @@ async function Conteudo({ searchParams }: { searchParams: Busca }) {
           <Link href="/admin/prospeccao?tipo=agencia" aria-current={tipo === "agencia" ? "page" : undefined}>
             Agências <small>parceria white label</small>
           </Link>
+          <Link href="/admin/prospeccao?tipo=quadra" aria-current={tipo === "quadra" ? "page" : undefined}>
+            Jogo Marcado <small>arenas e quadras</small>
+          </Link>
         </nav>
-        <Link href={tipo === "agencia" ? "/admin/prospeccao/abordagem?tipo=agencia" : "/admin/prospeccao/abordagem"} className="adm-botao-fita adm-pequeno">
-          Abordar {tipo === "agencia" ? "agências" : "clientes"}
+        <Link href={tipo === "cliente" ? "/admin/prospeccao/abordagem" : `/admin/prospeccao/abordagem?tipo=${tipo}`} className="adm-botao-fita adm-pequeno">
+          Abordar {tipo === "agencia" ? "agências" : tipo === "quadra" ? "arenas" : "clientes"}
         </Link>
       </div>
       <FormBusca key={tipo} tipo={tipo} segmento={sp.segmento} local={sp.local} />

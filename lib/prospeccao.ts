@@ -24,11 +24,18 @@ const CAMPOS = [
 export const STATUS_PROSPECT = ["novo", "contatado", "interessado", "descartado", "cliente"] as const;
 export type StatusProspect = (typeof STATUS_PROSPECT)[number];
 
-/** cliente = negócio sem site (venda direta); agencia = agência de marketing (parceria white label). */
-export const TIPOS_PROSPECT = ["cliente", "agencia"] as const;
+/**
+ * cliente = negócio sem site (venda direta do site);
+ * agencia = agência de marketing (parceria white label);
+ * quadra = arena ou quadra para alugar (venda do Jogo Marcado, sistema de reserva de quadras).
+ */
+export const TIPOS_PROSPECT = ["cliente", "agencia", "quadra"] as const;
 export type TipoProspect = (typeof TIPOS_PROSPECT)[number];
-export const tipoValido = (t?: string | null): TipoProspect => (t === "agencia" ? "agencia" : "cliente");
+export const tipoValido = (t?: string | null): TipoProspect => (t === "agencia" || t === "quadra" ? t : "cliente");
 export const SEGMENTO_AGENCIA_PADRAO = "agência de marketing digital";
+export const SEGMENTO_QUADRA_PADRAO = "quadra de beach tennis";
+export { SEGMENTOS_QUADRA } from "./prospeccao-tipos";
+const SITE_JOGO_MARCADO = "https://www.jogomarcado.com.br";
 
 export type Prospect = {
   place_id: string;
@@ -221,6 +228,75 @@ export function pontuarAgencia(l: Lugar) {
   };
 }
 
+/** Site de plataforma de reserva: a arena já usa um sistema concorrente. */
+const SISTEMA_RESERVA = /(playtomic|aircourt|easysports|quadrafacil|quadra-facil|reservaquadra|reserveaquadra|agendaquadra|sportbooking|sportsbooking|arenaapp|appdaarena|gestaoesportiva|agendor|booking|calendly|simples\.?agenda|agendamento|reserva)/i;
+
+/**
+ * Arenas e quadras (venda do Jogo Marcado). Ter site não elimina: o que importa é falar no WhatsApp
+ * e ter movimento. Quem já usa um sistema de reserva online pontua menos (troca é mais difícil).
+ */
+export function pontuarQuadra(l: Lugar) {
+  if (l.businessStatus && l.businessStatus !== "OPERATIONAL") return null;
+  const telefone = l.nationalPhoneNumber ?? l.internationalPhoneNumber;
+  if (!telefone) return null;
+  const site = analisarSite(l.websiteUri);
+  const motivos: string[] = [];
+  let p = 20;
+  motivos.push("Telefone no perfil");
+  const celular = ehCelular(telefone);
+  if (celular) {
+    p += 30;
+    motivos.push("Celular (WhatsApp provável)");
+  }
+  const usaSistema = !!l.websiteUri && SISTEMA_RESERVA.test(l.websiteUri);
+  if (usaSistema) {
+    motivos.push("Já usa reserva online (troca mais difícil)");
+  } else if (site.proprio) {
+    p += 5;
+    motivos.push("Tem site, sem reserva online aparente");
+  } else {
+    p += 15;
+    motivos.push(site.rede ? "Usa rede social, sem reserva online" : "Sem site nem reserva online");
+  }
+  if (site.instagram) {
+    p += 5;
+    motivos.push("Instagram no perfil");
+  }
+  const datas = (l.reviews ?? []).map((r) => Date.parse(r.publishTime ?? "")).filter((n) => !Number.isNaN(n));
+  const ultima = datas.length ? Math.max(...datas) : null;
+  const dias = ultima ? (Date.now() - ultima) / DIA : null;
+  if (dias !== null && dias <= 30) {
+    p += 15;
+    motivos.push("Avaliação nos últimos 30 dias");
+  } else if (dias !== null && dias <= 90) {
+    p += 10;
+    motivos.push("Avaliação nos últimos 3 meses");
+  }
+  const n = l.userRatingCount ?? 0;
+  if (n >= 20) {
+    p += 10;
+    motivos.push(`Movimento (${n} avaliações)`);
+  }
+  if ((l.rating ?? 0) >= 4.3) {
+    p += 5;
+    motivos.push(`Bem avaliada (${l.rating?.toFixed(1)})`);
+  }
+  return {
+    nome: l.displayName?.text ?? "Sem nome",
+    endereco: l.formattedAddress ?? null,
+    telefone,
+    celular,
+    site: l.websiteUri ?? null,
+    instagram: site.instagram,
+    maps_url: l.googleMapsUri ?? null,
+    nota_google: l.rating ?? null,
+    avaliacoes: l.userRatingCount ?? null,
+    ultima_atividade: ultima ? new Date(ultima).toISOString() : null,
+    pontuacao: Math.min(100, usaSistema ? p - 25 : p),
+    motivos,
+  };
+}
+
 async function buscarPagina(texto: string, token?: string) {
   const chave = process.env.GOOGLE_PLACES_API_KEY;
   if (!chave) throw new Error("GOOGLE_PLACES_API_KEY não configurada na Vercel.");
@@ -241,7 +317,8 @@ export type ResultadoBusca = { lidos: number; aproveitados: number; novos: numbe
 
 /** Busca ativa: lê até 60 empresas, filtra, pontua e salva as 10 melhores que ainda não estavam na base. */
 export async function prospectar(segmento: string, local: string, quantidade = 10, tipo: TipoProspect = "cliente"): Promise<ResultadoBusca> {
-  const seg = (segmento.trim() || (tipo === "agencia" ? SEGMENTO_AGENCIA_PADRAO : "")).slice(0, 80);
+  const padrao = tipo === "agencia" ? SEGMENTO_AGENCIA_PADRAO : tipo === "quadra" ? SEGMENTO_QUADRA_PADRAO : "";
+  const seg = (segmento.trim() || padrao).slice(0, 80);
   const loc = local.trim().slice(0, 80);
   if (!seg || !loc) throw new Error("Informe o segmento e o local.");
   const texto = `${seg} em ${loc}`;
@@ -262,7 +339,7 @@ export async function prospectar(segmento: string, local: string, quantidade = 1
   if (e1) throw new Error(`Não consegui ler a base: ${e1.message}`);
   const salvos = new Set((existentes ?? []).map((x) => x.place_id as string));
 
-  const nota = tipo === "agencia" ? pontuarAgencia : pontuar;
+  const nota = tipo === "agencia" ? pontuarAgencia : tipo === "quadra" ? pontuarQuadra : pontuar;
   const avaliados = lugares
     .map((l) => ({ id: l.id, p: nota(l) }))
     .filter((x): x is { id: string; p: NonNullable<ReturnType<typeof pontuar>> } => !!x.p);
@@ -347,6 +424,7 @@ export function mensagemAbordagem(
   etapa: "primeira" | "acompanhamento",
 ) {
   if (p.tipo === "agencia") return mensagemAgencia(p.nome, etapa);
+  if (p.tipo === "quadra") return mensagemQuadra(p.nome, etapa);
   if (ehSalao(p.segmento)) return mensagemSalao(p.nome, etapa);
   const m = modeloDoSegmento(p.segmento);
   const modelo = m.tipo ? `Olha o modelo que a gente fez pra ${m.tipo}: ${m.link}` : `Olha alguns modelos que a gente já fez: ${m.link}`;
@@ -372,6 +450,14 @@ export function mensagemSalao(nome: string, etapa: "primeira" | "acompanhamento"
     return `Oi! Aqui é o Sérgio, da Kriai, de novo. Conseguiram pensar no agendamento online pro ${nome}? A cliente marca sozinha pelo celular e vocês param de responder mensagem só pra marcar horário.\n\nSe fizer sentido, me chama que eu mostro como ficaria. Se não for o momento, sem problema!`;
   }
   return `Oi! Tudo bem? Sou o Sérgio, da Kriai. Vi o perfil de ${nome} no Google e pensei em vocês.\n\nA gente cria um agendamento online com o nome do salão: a cliente escolhe o serviço e o horário pelo celular, e vocês veem tudo organizado, sem o vai e vem de mensagem pra marcar. Fica pronto rápido.\n\nPosso mostrar como ficaria o de vocês?`;
+}
+
+/** Arenas e quadras: a oferta é o Jogo Marcado (reserva online + jogo aberto), com 3 dias grátis. */
+export function mensagemQuadra(nome: string, etapa: "primeira" | "acompanhamento") {
+  if (etapa === "acompanhamento") {
+    return `Oi, pessoal da ${nome}! Conseguiram dar uma olhada no Jogo Marcado? ${SITE_JOGO_MARCADO}\n\nCadastrar as quadras e os horários leva poucos minutos, e dá pra testar 3 dias grátis, sem cartão. Se quiserem, eu ajudo a configurar. Se não for o momento, sem problema!`;
+  }
+  return `Oi, pessoal da ${nome}! Tudo bem? Sou o Sérgio, do Jogo Marcado.\n\nÉ um sistema de reserva de quadras: o jogador vê os horários livres e reserva sozinho pelo celular, e vocês acompanham tudo numa agenda, sem ficar respondendo mensagem só pra marcar horário.\n\nTem também o jogo aberto: quem reserva pode chamar outros jogadores do clube pra completar o time, o que ajuda a encher horário vazio.\n\nDá pra testar 3 dias grátis, sem cartão: ${SITE_JOGO_MARCADO}\n\nPosso mostrar como ficaria a ${nome} lá dentro?`;
 }
 
 /** Parceria white label: a agência vende, a Kriai desenvolve por trás com a marca da agência. */

@@ -31,6 +31,6 @@ async function Fila({ searchParams }: { searchParams: Busca }) {
   const tipo = tipoValido(sp.tipo);
   const { fila, enviadosHoje } = await filaAbordagem({ segmento: sp.segmento, local: sp.local, tipo });
   const itens = fila.map((p) => ({ ...p, mensagem: mensagemAbordagem(p, p.etapa) }));
-  const filtro = [tipo === "agencia" ? "agências" : "", [sp.segmento, sp.local].filter(Boolean).join(" em ")].filter(Boolean).join(" · ");
-  return <Abordagem itens={itens} enviadosHoje={enviadosHoje} filtro={filtro} voltar={tipo === "agencia" ? "/admin/prospeccao?tipo=agencia" : "/admin/prospeccao"} />;
+  const filtro = [tipo === "agencia" ? "agências" : tipo === "quadra" ? "Jogo Marcado · arenas" : "", [sp.segmento, sp.local].filter(Boolean).join(" em ")].filter(Boolean).join(" · ");
+  return <Abordagem itens={itens} enviadosHoje={enviadosHoje} filtro={filtro} voltar={tipo === "cliente" ? "/admin/prospeccao" : `/admin/prospeccao?tipo=${tipo}`} />;
 }
