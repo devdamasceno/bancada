@@ -53,7 +53,7 @@ const DESCRICAO: Record<Campanha["miniatura"], string> = {
 
 function Caso({ c, invertido }: { c: Campanha; invertido: boolean }) {
   return (
-    <article className={invertido ? "caso caso-invertido" : "caso"}>
+    <article className={c.destaque ? "caso caso-destaque" : invertido ? "caso caso-invertido" : "caso"}>
       <div className="prova">
         <MarcasDeCorte />
         {c.imagem ? (
@@ -77,7 +77,21 @@ function Caso({ c, invertido }: { c: Campanha; invertido: boolean }) {
         )}
       </div>
       <div>
+        {c.destaque && <p className="destaque-selo">{c.destaque.selo}</p>}
         <h3 className="titulo-lg">{c.titulo}</h3>
+        {c.destaque && (
+          <>
+            <p className="destaque-chamada">{c.destaque.chamada}</p>
+            <ol className="destaque-pilares">
+              {c.destaque.pilares.map((p) => (
+                <li key={p.titulo}>
+                  <b>{p.titulo}</b>
+                  <span>{p.texto}</span>
+                </li>
+              ))}
+            </ol>
+          </>
+        )}
         <dl className="ficha-tecnica">
           <dt>Cliente</dt>
           <dd>{c.cliente}</dd>
@@ -110,7 +124,7 @@ export function Campanhas({ comoPagina = false }: { comoPagina?: boolean }) {
           nivel={comoPagina ? "h1" : "h2"}
         />
         {campanhas.map((c, i) => (
-          <Caso key={c.id} c={c} invertido={i % 2 === 1} />
+          <Caso key={c.id} c={c} invertido={(i - campanhas.filter((x, j) => j < i && x.destaque).length) % 2 === 1} />
         ))}
       </div>
     </section>

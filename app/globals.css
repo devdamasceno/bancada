@@ -2599,3 +2599,72 @@ button.atendente-flutuante { font: inherit; cursor: pointer; }
   .btn:active, .btn-contorno:active { transform: scale(0.97); }
   .preco:hover { transform: translateY(-3px); box-shadow: 6px 6px 0 var(--ciano); }
 }
+
+/* campanhas: caso em destaque (largura toda, selo, chamada e pilares) */
+.caso-destaque {
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: center;
+}
+.caso-destaque .prova {
+  box-shadow: 12px 12px 0 var(--amarelo);
+  background: #1e1e1e;
+}
+.destaque-selo {
+  display: inline-block;
+  margin: 0 0 14px;
+  padding: 5px 10px;
+  background: var(--amarelo);
+  color: var(--tinta);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transform: rotate(-1.5deg);
+}
+.caso-destaque .titulo-lg {
+  margin-bottom: 10px;
+}
+.destaque-chamada {
+  margin: 0 0 20px;
+  max-width: 34ch;
+  font-size: 1.15rem;
+  line-height: 1.4;
+}
+.destaque-pilares {
+  list-style: none;
+  counter-reset: pilar;
+  display: grid;
+  gap: 14px;
+  margin: 0 0 24px;
+  padding: 0;
+}
+.destaque-pilares li {
+  counter-increment: pilar;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 14px;
+  padding-top: 14px;
+  border-top: 1.5px solid #3a3a3a;
+}
+.destaque-pilares li::before {
+  content: "0" counter(pilar);
+  grid-row: span 2;
+  font: 900 1.4rem/1 var(--f-titulo);
+  color: var(--amarelo);
+}
+.destaque-pilares b {
+  font-size: 1rem;
+}
+.destaque-pilares span {
+  color: #c9c9c9;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+@media (max-width: 900px) {
+  .caso-destaque {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .caso-destaque .prova {
+    box-shadow: 8px 8px 0 var(--amarelo);
+  }
+}
