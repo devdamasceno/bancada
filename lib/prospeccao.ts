@@ -36,6 +36,8 @@ export const SEGMENTO_AGENCIA_PADRAO = "agência de marketing digital";
 export const SEGMENTO_QUADRA_PADRAO = "quadra de beach tennis";
 export { SEGMENTOS_QUADRA } from "./prospeccao-tipos";
 const SITE_JOGO_MARCADO = "https://www.jogomarcado.com.br";
+// Página com o vídeo de 44 s: o WhatsApp mostra a capa do vídeo na prévia do link.
+const VIDEO_JOGO_MARCADO = `${SITE_JOGO_MARCADO}/como-funciona`;
 
 export type Prospect = {
   place_id: string;
@@ -455,9 +457,9 @@ export function mensagemSalao(nome: string, etapa: "primeira" | "acompanhamento"
 /** Arenas e quadras: a oferta é o Jogo Marcado (reserva online + jogo aberto), com 3 dias grátis. */
 export function mensagemQuadra(nome: string, etapa: "primeira" | "acompanhamento") {
   if (etapa === "acompanhamento") {
-    return `Oi, pessoal da ${nome}! Conseguiram dar uma olhada no Jogo Marcado? ${SITE_JOGO_MARCADO}\n\nCadastrar as quadras e os horários leva poucos minutos, e dá pra testar 3 dias grátis, sem cartão. Se quiserem, eu ajudo a configurar. Se não for o momento, sem problema!`;
+    return `Oi, pessoal da ${nome}! Conseguiram ver o vídeo do Jogo Marcado? ${VIDEO_JOGO_MARCADO}\n\nCadastrar as quadras e os horários leva poucos minutos, e dá pra testar 3 dias grátis, sem cartão. Se quiserem, eu ajudo a configurar. Se não for o momento, sem problema!`;
   }
-  return `Oi, pessoal da ${nome}! Tudo bem? Sou o Sérgio, do Jogo Marcado.\n\nÉ um sistema de reserva de quadras: o jogador vê os horários livres e reserva sozinho pelo celular, e vocês acompanham tudo numa agenda, sem ficar respondendo mensagem só pra marcar horário.\n\nTem também o jogo aberto: quem reserva pode chamar outros jogadores do clube pra completar o time, o que ajuda a encher horário vazio.\n\nDá pra testar 3 dias grátis, sem cartão: ${SITE_JOGO_MARCADO}\n\nPosso mostrar como ficaria a ${nome} lá dentro?`;
+  return `Oi, pessoal da ${nome}! Tudo bem? Sou o Sérgio, do Jogo Marcado.\n\nÉ um sistema de reserva de quadras: o jogador vê os horários livres e reserva sozinho pelo celular, e vocês acompanham tudo numa agenda, sem ficar respondendo mensagem só pra marcar horário.\n\nE tem o jogo aberto: faltou gente, o pessoal do clube pede pra entrar e completa o time, o que ajuda a encher horário vazio.\n\nFiz um vídeo de 44 segundos mostrando como funciona: ${VIDEO_JOGO_MARCADO}\n\nDá pra testar 3 dias grátis, sem cartão. Posso mostrar como ficaria a ${nome} lá dentro?`;
 }
 
 /** Parceria white label: a agência vende, a Kriai desenvolve por trás com a marca da agência. */
