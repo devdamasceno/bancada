@@ -2,6 +2,7 @@
 
 import { useMemo, useState, useTransition, type ReactNode } from "react";
 import type { StatusProspect } from "@/lib/prospeccao";
+import { MOTIVOS_DESCARTE } from "@/lib/prospeccao-tipos";
 import { enviadoNaAbordagem, statusNaAbordagem } from "./acoes";
 import {
   IcoBusca,
@@ -46,6 +47,8 @@ export type LeadTela = {
   criadoEm: string;
   zapPrimeira: string | null;
   zapRetorno: string | null;
+  motivo: string | null;
+  respostas: { rotulo: string; link: string }[];
 };
 
 const DIA = 86_400_000;
@@ -192,15 +195,15 @@ export function ListaLeads({ leads: iniciais, segmentoInicial, localInicial }: {
     });
   }
 
-  function mudarStatus(l: LeadTela, status: StatusProspect) {
-    const antes = l.status;
-    atualizar(l.id, { status });
+  function mudarStatus(l: LeadTela, status: StatusProspect, motivo?: string) {
+    const antes = { status: l.status, motivo: l.motivo };
+    atualizar(l.id, { status, ...(motivo ? { motivo } : {}) });
     setAviso(`${l.nome}: ${ROTULO_STATUS[status].toLowerCase()}.`);
     iniciar(async () => {
       try {
-        await statusNaAbordagem(l.id, status);
+        await statusNaAbordagem(l.id, status, motivo);
       } catch {
-        atualizar(l.id, { status: antes });
+        atualizar(l.id, antes);
         setAviso(`Não consegui salvar ${l.nome}. Tente de novo.`);
       }
     });
@@ -271,7 +274,7 @@ export function ListaLeads({ leads: iniciais, segmentoInicial, localInicial }: {
       ) : (
         <ul className="pl-lista">
           {visiveis.map((l) => (
-            <Cartao key={l.id} l={l} agora={agora} onEnviou={() => enviou(l)} onStatus={(s) => mudarStatus(l, s)} />
+            <Cartao key={l.id} l={l} agora={agora} onEnviou={() => enviou(l)} onStatus={(s, m) => mudarStatus(l, s, m)} />
           ))}
         </ul>
       )}
@@ -279,7 +282,7 @@ export function ListaLeads({ leads: iniciais, segmentoInicial, localInicial }: {
   );
 }
 
-function Cartao({ l, agora, onEnviou, onStatus }: { l: LeadTela; agora: number; onEnviou: () => void; onStatus: (s: StatusProspect) => void }) {
+function Cartao({ l, agora, onEnviou, onStatus }: { l: LeadTela; agora: number; onEnviou: () => void; onStatus: (s: StatusProspect, motivo?: string) => void }) {
   const temp = temperatura(l.pontuacao);
   const cat = categoria(l, agora);
   const ativo = l.status !== "descartado" && l.status !== "cliente";
@@ -332,6 +335,7 @@ function Cartao({ l, agora, onEnviou, onStatus }: { l: LeadTela; agora: number; 
               <IcoEnviado tamanho={13} /> {l.tentativas >= 2 ? "2 mensagens" : "1ª mensagem"} {haQuanto(l.contatadoEm, agora)}
             </li>
           )}
+          {l.status === "descartado" && l.motivo && <li className="b-enviado">Motivo: {l.motivo}</li>}
           {l.motivos
             .filter((m) => !/celular|whatsapp|instagram|telefone/i.test(m))
             .map((m) => (
@@ -380,6 +384,16 @@ function Cartao({ l, agora, onEnviou, onStatus }: { l: LeadTela; agora: number; 
             </a>
           )}
         </div>
+        {l.respostas.length > 0 && ativo && l.status !== "novo" && (
+          <div className="pl-respostas">
+            <span>Respondeu? Continue a conversa:</span>
+            {l.respostas.map((r) => (
+              <a key={r.rotulo} className="pl-mini" href={r.link} target="_blank" rel="noopener noreferrer">
+                <IcoWhats tamanho={14} /> {r.rotulo}
+              </a>
+            ))}
+          </div>
+        )}
       </div>
 
       <div className="pl-status">
@@ -399,9 +413,19 @@ function Cartao({ l, agora, onEnviou, onStatus }: { l: LeadTela; agora: number; 
           </button>
         )}
         {l.status !== "descartado" && l.status !== "cliente" && (
-          <button type="button" className="pl-mini" onClick={() => onStatus("descartado")}>
-            <IcoLixo tamanho={14} /> Descartar
-          </button>
+          <select
+            className="pl-mini motivo-descarte"
+            value=""
+            aria-label="Descartar e anotar o motivo"
+            onChange={(e) => onStatus("descartado", e.target.value)}
+          >
+            <option value="" disabled>
+              Descartar…
+            </option>
+            {MOTIVOS_DESCARTE.map((m) => (
+              <option key={m}>{m}</option>
+            ))}
+          </select>
         )}
       </div>
     </li>

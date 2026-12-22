@@ -35,6 +35,7 @@ export const tipoValido = (t?: string | null): TipoProspect => (t === "agencia" 
 export const SEGMENTO_AGENCIA_PADRAO = "agência de marketing digital";
 export const SEGMENTO_QUADRA_PADRAO = "quadra de beach tennis";
 export { SEGMENTOS_QUADRA } from "./prospeccao-tipos";
+import { ehDelivery, MOTIVOS_DESCARTE } from "./prospeccao-tipos";
 const SITE_JOGO_MARCADO = "https://www.jogomarcado.com.br";
 // Página com o vídeo de 44 s: o WhatsApp mostra a capa do vídeo na prévia do link.
 const VIDEO_JOGO_MARCADO = `${SITE_JOGO_MARCADO}/como-funciona`;
@@ -91,6 +92,14 @@ function analisarSite(uri?: string) {
   return { proprio: uri, instagram: null, rede: false };
 }
 
+function hostDe(uri?: string) {
+  try {
+    return new URL(uri ?? "").hostname;
+  } catch {
+    return "";
+  }
+}
+
 /** Celular brasileiro (WhatsApp provável): DDD + 9 + 8 dígitos. */
 function ehCelular(tel?: string) {
   const d = (tel ?? "").replace(/\D/g, "").replace(/^55/, "");
@@ -117,6 +126,10 @@ export function pontuar(l: Lugar) {
   motivos.push(site.rede ? "Usa rede social no lugar de site" : "Sem site");
   p += 20;
   motivos.push("Telefone no perfil");
+  if (/(^|\.)ifood\.com\.br/i.test(hostDe(l.websiteUri))) {
+    p += 15;
+    motivos.push("Manda o cliente para o iFood");
+  }
   const celular = ehCelular(l.nationalPhoneNumber ?? l.internationalPhoneNumber);
   if (celular) {
     p += 10;
@@ -367,8 +380,9 @@ export async function listarProspects(f: { segmento?: string; local?: string; st
   return (data ?? []) as Prospect[];
 }
 
-export async function mudarStatusProspect(placeId: string, status: StatusProspect) {
-  const { error } = await exigirSupabase().from("prospects").update({ status, atualizado_em: new Date().toISOString() }).eq("place_id", placeId);
+export async function mudarStatusProspect(placeId: string, status: StatusProspect, motivo?: string) {
+  const observacao = status === "descartado" && (MOTIVOS_DESCARTE as readonly string[]).includes(motivo ?? "") ? { observacao: motivo } : {};
+  const { error } = await exigirSupabase().from("prospects").update({ status, ...observacao, atualizado_em: new Date().toISOString() }).eq("place_id", placeId);
   if (error) throw new Error(error.message);
 }
 
@@ -417,7 +431,7 @@ export function modeloDoSegmento(segmento: string): { link: string; tipo: string
   if (/bolo|confeit|doce|padaria|café|cafe|brigadeiro/.test(s)) return { link: "https://bolos.kriai.online", tipo: "confeitaria" };
   if (/imóve|imove|imobili|corretor|corretora/.test(s)) return { link: "https://corretor.kriai.online", tipo: "corretor de imóveis" };
   if (/fisio|clínica|clinica|consult|dent|odonto|psic|nutri|terapia|saúde|saude/.test(s)) return { link: "https://fisio.kriai.online", tipo: "clínica de fisioterapia" };
-  if (/pizz|restaurante|lanch|hamburg|delivery|comida|marmit|açaí|acai/.test(s)) return { link: "https://pizzaria.kriai.online", tipo: "pizzaria" };
+  if (ehDelivery(s)) return { link: "https://pizzaria.kriai.online", tipo: "pizzaria" };
   return { link: "https://www.kriai.online/portfolio", tipo: null };
 }
 
@@ -427,6 +441,7 @@ export function mensagemAbordagem(
 ) {
   if (p.tipo === "agencia") return mensagemAgencia(p.nome, etapa);
   if (p.tipo === "quadra") return mensagemQuadra(p.nome, etapa);
+  if (ehDelivery(p.segmento)) return mensagemDelivery(p.nome, etapa);
   if (ehSalao(p.segmento)) return mensagemSalao(p.nome, etapa);
   const m = modeloDoSegmento(p.segmento);
   const modelo = m.tipo ? `Olha o modelo que a gente fez pra ${m.tipo}: ${m.link}` : `Olha alguns modelos que a gente já fez: ${m.link}`;
@@ -438,6 +453,27 @@ export function mensagemAbordagem(
     return `Oi! Vi a ${p.nome} no Google e no Instagram e notei que não tem um site onde o cliente veja serviços, horários e fotos antes de chamar.\n\n${oferta}`;
   }
   return `Oi! Vi a ${p.nome} no Google e não encontrei um site de vocês, um lugar onde o cliente veja serviços, horários e fotos antes de chamar.\n\n${oferta}`;
+}
+
+/**
+ * Delivery: a primeira mensagem só pergunta, sem link e sem preço. A resposta mostra a dor
+ * (pedido anotado à mão ou comissão do aplicativo) e escolhe a próxima fala em respostasDelivery.
+ */
+export function mensagemDelivery(nome: string, etapa: "primeira" | "acompanhamento") {
+  if (etapa === "acompanhamento") {
+    return `Oi! Aqui é o Sérgio, da Kriai, de novo. Perguntei dos pedidos porque faço um cardápio próprio pra delivery: o cliente monta o pedido sozinho e chega tudo escrito no WhatsApp de vocês, sem comissão por pedido.\n\nPosso mostrar um funcionando? Se não for o momento, sem problema!`;
+  }
+  return `Oi! Aqui é o Sérgio, da Kriai. Uma pergunta rápida sobre a ${nome}: hoje os pedidos de vocês chegam mais pelo WhatsApp ou pelo iFood?`;
+}
+
+/** Falas prontas para continuar a conversa com um delivery, conforme o que a pessoa respondeu. */
+export function respostasDelivery(segmento: string) {
+  const link = modeloDoSegmento(segmento).link;
+  return [
+    { rotulo: "Disse WhatsApp", texto: "E vocês anotam na mão e somam o total?\n\nEu faço um cardápio em que o cliente monta o pedido sozinho e chega tudo escrito no WhatsApp de vocês: o que ele quer, o endereço e o total. Quer ver um funcionando?" },
+    { rotulo: "Disse iFood", texto: "Entendi. E o cliente que já compra sempre de vocês, também pede por lá?\n\nEu faço um cardápio próprio pra esse cliente: o pedido chega pronto no WhatsApp de vocês, sem comissão por pedido. O iFood continua trazendo gente nova. Quer ver um funcionando?" },
+    { rotulo: "Quer ver", texto: `Boa! Esse é um modelo de pizzaria, faz um pedido de teste aí: ${link}\n\nO de vocês fica com o nome, as fotos, os itens e os preços de vocês. O que você achou?` },
+  ];
 }
 
 /** Salão de beleza (não barbearia): a oferta é o agendamento online, não o site. */

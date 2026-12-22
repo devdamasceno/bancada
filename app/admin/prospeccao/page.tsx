@@ -3,7 +3,8 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { exigirAdmin } from "@/lib/admin";
 import { usandoArquivoLocal } from "@/lib/db";
-import { listarProspects, mensagemAbordagem, tipoValido, type Prospect } from "@/lib/prospeccao";
+import { listarProspects, mensagemAbordagem, respostasDelivery, tipoValido, type Prospect } from "@/lib/prospeccao";
+import { ehDelivery } from "@/lib/prospeccao-tipos";
 import { FormBusca } from "./Busca";
 import { ListaLeads, type LeadTela } from "./Lista";
 
@@ -29,11 +30,12 @@ export default function Prospeccao({ searchParams }: { searchParams: Busca }) {
   );
 }
 
-function zap(p: Prospect, etapa: "primeira" | "acompanhamento") {
+function linkZap(p: Prospect, texto: string) {
   const d = (p.telefone ?? "").replace(/\D/g, "").replace(/^55/, "");
   if (!p.celular || d.length < 10) return null;
-  return `https://wa.me/55${d}?text=${encodeURIComponent(mensagemAbordagem(p, etapa))}`;
+  return `https://wa.me/55${d}?text=${encodeURIComponent(texto)}`;
 }
+const zap = (p: Prospect, etapa: "primeira" | "acompanhamento") => linkZap(p, mensagemAbordagem(p, etapa));
 
 function paraTela(p: Prospect & { tentativas?: number | null; contatado_em?: string | null }): LeadTela {
   return {
@@ -58,6 +60,14 @@ function paraTela(p: Prospect & { tentativas?: number | null; contatado_em?: str
     criadoEm: p.criado_em,
     zapPrimeira: zap(p, "primeira"),
     zapRetorno: zap(p, "acompanhamento"),
+    motivo: p.observacao,
+    respostas:
+      p.tipo === "cliente" && ehDelivery(p.segmento)
+        ? respostasDelivery(p.segmento).flatMap((r) => {
+            const link = linkZap(p, r.texto);
+            return link ? [{ rotulo: r.rotulo, link }] : [];
+          })
+        : [],
   };
 }
 

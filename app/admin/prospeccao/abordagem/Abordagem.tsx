@@ -2,6 +2,7 @@
 
 import { useState, useTransition } from "react";
 import type { ItemFila } from "@/lib/prospeccao";
+import { MOTIVOS_DESCARTE } from "@/lib/prospeccao-tipos";
 import { enviadoNaAbordagem, pularNaAbordagem, statusNaAbordagem } from "../acoes";
 
 type Item = ItemFila & { mensagem: string };
@@ -126,9 +127,23 @@ export function Abordagem({ itens, enviadosHoje, filtro, voltar = "/admin/prospe
           <button type="button" className="adm-pequeno" disabled={pendente} onClick={() => rodar(() => pularNaAbordagem(p.place_id))}>
             Pular
           </button>
-          <button type="button" className="adm-pequeno" disabled={pendente} onClick={() => rodar(() => statusNaAbordagem(p.place_id, "descartado"))}>
-            Descartar
-          </button>
+          <select
+            className="adm-pequeno motivo-descarte"
+            value=""
+            aria-label="Descartar e anotar o motivo"
+            disabled={pendente}
+            onChange={(e) => {
+              const motivo = e.target.value;
+              rodar(() => statusNaAbordagem(p.place_id, "descartado", motivo));
+            }}
+          >
+            <option value="" disabled>
+              Descartar…
+            </option>
+            {MOTIVOS_DESCARTE.map((m) => (
+              <option key={m}>{m}</option>
+            ))}
+          </select>
         </div>
         {erro && <p className="adm-erro">{erro}</p>}
       </article>

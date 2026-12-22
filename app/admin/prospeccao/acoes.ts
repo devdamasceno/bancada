@@ -62,8 +62,8 @@ export async function pularNaAbordagem(id: string) {
   await pularProspect(id);
 }
 
-export async function statusNaAbordagem(id: string, status: StatusProspect) {
+export async function statusNaAbordagem(id: string, status: StatusProspect, motivo?: string) {
   await exigirAdmin();
   if (!(STATUS_PROSPECT as readonly string[]).includes(status)) return;
-  await mudarStatusProspect(id, status);
+  await mudarStatusProspect(id, status, motivo);
 }

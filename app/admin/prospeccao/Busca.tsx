@@ -33,7 +33,7 @@ export function FormBusca({ segmento, local, tipo = "cliente" }: { segmento?: st
                 ? "ex.: agência de marketing digital, agência de publicidade"
                 : quadra
                   ? "ex.: quadra de beach tennis, quadra society, padel"
-                  : "ex.: barbearia, confeitaria, clínica de estética"
+                  : "ex.: pizzaria, hamburgueria, marmitaria"
             }
             list={agencia ? "prosp-agencias" : quadra ? "prosp-quadras" : "prosp-segmentos"}
           />
@@ -47,7 +47,7 @@ export function FormBusca({ segmento, local, tipo = "cliente" }: { segmento?: st
         </button>
       </div>
       <datalist id="prosp-segmentos">
-        {["barbearia", "salão de beleza", "confeitaria", "restaurante", "delivery", "clínica", "consultório odontológico", "fisioterapia", "oficina mecânica", "pet shop", "loja de roupas", "personal trainer"].map((s) => (
+        {["pizzaria", "hamburgueria", "marmitaria", "lanchonete", "açaí", "esfiharia", "restaurante", "delivery", "barbearia", "salão de beleza", "confeitaria", "clínica", "consultório odontológico", "fisioterapia", "oficina mecânica", "pet shop", "loja de roupas", "personal trainer"].map((s) => (
           <option key={s} value={s} />
         ))}
       </datalist>
@@ -86,7 +86,10 @@ export function FormBusca({ segmento, local, tipo = "cliente" }: { segmento?: st
             <b>Obrigatório:</b> sem site próprio e com telefone
           </li>
           <li>
-            <b>Pontuam mais:</b> celular (WhatsApp), Instagram no perfil, avaliações recentes e perfis novos
+            <b>Pontuam mais:</b> celular (WhatsApp), Instagram no perfil, avaliações recentes, perfis novos e quem manda o cliente para o iFood
+          </li>
+          <li>
+            <b>Delivery:</b> a primeira mensagem só pergunta por onde chegam os pedidos. Quando responderem, use as falas prontas no cartão do lead
           </li>
         </ul>
       )}
