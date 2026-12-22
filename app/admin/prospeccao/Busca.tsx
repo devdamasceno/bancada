@@ -89,7 +89,7 @@ export function FormBusca({ segmento, local, tipo = "cliente" }: { segmento?: st
             <b>Pontuam mais:</b> celular (WhatsApp), Instagram no perfil, avaliações recentes, perfis novos e quem manda o cliente para o iFood
           </li>
           <li>
-            <b>Delivery:</b> a primeira mensagem só pergunta por onde chegam os pedidos. Quando responderem, use as falas prontas no cartão do lead
+            <b>Delivery:</b> a primeira mensagem pergunta se o preço no iFood é o mesmo do WhatsApp. Quando responderem, use as falas prontas no cartão do lead
           </li>
         </ul>
       )}

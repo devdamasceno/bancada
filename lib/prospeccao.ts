@@ -456,23 +456,26 @@ export function mensagemAbordagem(
 }
 
 /**
- * Delivery: a primeira mensagem só pergunta, sem link e sem preço. A resposta mostra a dor
- * (pedido anotado à mão ou comissão do aplicativo) e escolhe a próxima fala em respostasDelivery.
+ * Delivery: a primeira mensagem só pergunta, sem link e sem preço. O assunto é a diferença entre
+ * o preço no iFood e o preço direto: ou o cliente paga a comissão, ou o restaurante absorve.
+ * A resposta escolhe a próxima fala em respostasDelivery.
  */
 export function mensagemDelivery(nome: string, etapa: "primeira" | "acompanhamento") {
   if (etapa === "acompanhamento") {
-    return `Oi! Aqui é o Sérgio, da Kriai, de novo. Perguntei dos pedidos porque faço um cardápio próprio pra delivery: o cliente monta o pedido sozinho e chega tudo escrito no WhatsApp de vocês, sem comissão por pedido.\n\nPosso mostrar um funcionando? Se não for o momento, sem problema!`;
+    return `Oi! Aqui é o Sérgio, da Kriai, de novo. Perguntei do preço porque já vi o mesmo prato a R$ 27 no iFood e a R$ 22 direto com o restaurante. Muito cliente nem sabe que direto sai mais barato.\n\nEu faço um cardápio próprio que mostra isso: a pessoa monta o pedido e chega pronto no WhatsApp de vocês, sem comissão. Posso mostrar um funcionando? Se não for o momento, sem problema!`;
   }
-  return `Oi! Aqui é o Sérgio, da Kriai. Uma pergunta rápida sobre a ${nome}: hoje os pedidos de vocês chegam mais pelo WhatsApp ou pelo iFood?`;
+  return `Oi! Aqui é o Sérgio, da Kriai. Uma pergunta rápida sobre a ${nome}: vocês vendem pelo iFood também? O preço lá é o mesmo de quem pede direto no WhatsApp?`;
 }
 
 /** Falas prontas para continuar a conversa com um delivery, conforme o que a pessoa respondeu. */
 export function respostasDelivery(segmento: string) {
   const link = modeloDoSegmento(segmento).link;
   return [
-    { rotulo: "Disse WhatsApp", texto: "E vocês anotam na mão e somam o total?\n\nEu faço um cardápio em que o cliente monta o pedido sozinho e chega tudo escrito no WhatsApp de vocês: o que ele quer, o endereço e o total. Quer ver um funcionando?" },
-    { rotulo: "Disse iFood", texto: "Entendi. E o cliente que já compra sempre de vocês, também pede por lá?\n\nEu faço um cardápio próprio pra esse cliente: o pedido chega pronto no WhatsApp de vocês, sem comissão por pedido. O iFood continua trazendo gente nova. Quer ver um funcionando?" },
+    { rotulo: "No iFood é mais caro", texto: "Pois é, e quem paga essa diferença é o cliente de vocês. O pior é que muita gente nem sabe que direto sai mais barato, porque só vê o preço do aplicativo.\n\nEu faço um cardápio próprio pra resolver isso: o cliente vê o preço direto, monta o pedido e chega pronto no WhatsApp de vocês, sem comissão. O iFood continua trazendo gente nova. Quer ver um funcionando?" },
+    { rotulo: "É o mesmo preço", texto: "Então a comissão sai do bolso de vocês, né? Num pedido de R$ 27, com uns 15% de taxa, são uns R$ 4 que ficam no aplicativo. No plano com entrega deles, passa de R$ 6.\n\nEu faço um cardápio próprio pro cliente que já compra sempre: ele monta o pedido e chega pronto no WhatsApp de vocês, sem comissão. Quer ver um funcionando?" },
+    { rotulo: "Só WhatsApp", texto: "Boa, aí não tem comissão. E vocês anotam o pedido na mão e somam o total?\n\nEu faço um cardápio em que o cliente monta tudo sozinho e chega escrito no WhatsApp de vocês: o que ele quer, o endereço e o total. Quer ver um funcionando?" },
     { rotulo: "Quer ver", texto: `Boa! Esse é um modelo de pizzaria, faz um pedido de teste aí: ${link}\n\nO de vocês fica com o nome, as fotos, os itens e os preços de vocês. O que você achou?` },
+    { rotulo: "Vai deixar pra depois", texto: "Tranquilo! Só um ponto pra pensar: em abril de 2027 começa a cobrança de um imposto novo de 5% sobre a receita das grandes plataformas digitais. Ninguém sabe ainda quanto disso vai ser repassado, mas a conta pode chegar em quem vende por elas.\n\nQuem já tiver o cliente acostumado a pedir direto sente menos. Posso te chamar em janeiro?" },
   ];
 }
 
